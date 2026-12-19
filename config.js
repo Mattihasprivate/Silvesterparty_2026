@@ -1,0 +1,1177 @@
+// Automatisch generiert vom Silvester Escape Studio (19.12.2026, 18:25:18)
+window.ESCAPE_POOL_PRESETS = {
+    "silvester2027": {
+        "label": "🎆 Silvester 2026 ➔ 2027 (Kinder-Solo, Jahresrückblick & 8 Fotos/Selfies)",
+        "selectedIds": [
+            "ny_k_emoji_kino",
+            "ny_ch_baschi_baby",
+            "ny_p_prost_selfie",
+            "ny_sport_olympia26",
+            "ny_k_mario_2026",
+            "ny_klatsch_dicaprio",
+            "ny_kult_esc2026",
+            "ny_p_kinder_grimasse",
+            "ny_ch_jugendwort26",
+            "ny_klatsch_beckham",
+            "ny_kult_spotify26",
+            "ny_p_klatsch_cover",
+            "ny_sport_wm2026",
+            "ny_k_code_stern",
+            "ny_sport_hockey26",
+            "ny_p_olympia_jubel",
+            "ny_ch_hochzeit_ski",
+            "ny_r_code_prost",
+            "ny_2027_crans",
+            "ny_p_kinder_rakete",
+            "ny_2027_sternzeichen",
+            "ny_2027_finsternis",
+            "ny_k_handtuch",
+            "ny_p_vorsatz_selfie"
+        ],
+        "tasks": [
+            {
+                "id": "ny_k_emoji_kino",
+                "type": "riddle",
+                "kidsSolo": true,
+                "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+                "title": "🦁 Emoji-Kino für die Kinder",
+                "question": "Schaut euch diese 4 Emojis genau an:\n\n🦁   👑   🌅   🎶\n\nEin kleiner Löwenjunge namens Simba wächst auf und wird am Ende der stolze Herrscher über die Savanne.\n\nWie heisst dieser berühmte Film?",
+                "inputPlaceholder": "Filmtitel eintippen...",
+                "acceptedAnswers": [
+                    "der könig der löwen",
+                    "könig der löwen",
+                    "der koenig der loewen",
+                    "koenig der loewen",
+                    "löwenkönig",
+                    "loewenkoenig",
+                    "lion king",
+                    "the lion king"
+                ],
+                "praise": "BÄM! «Der König der Löwen» – super gemacht von den Kindern!",
+                "correction": "Der gesuchte Film war natürlich «Der König der Löwen»!",
+                "points": 15
+            },
+            {
+                "id": "ny_ch_baschi_baby",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+                "title": "🍼 Schweizer Promi-Babyglück 2026",
+                "question": "Im Schweizer Showbiz gab es 2026 gleich mehrfach Nachwuchs! Welcher berühmte Schweizer Mundart-Sänger wurde im April 2026 zusammen mit Alana Netzer Vater von Sohn Lennon Ron – und widmete ihm sofort den Song «Neus Läbe»?",
+                "options": [
+                    "Baschi",
+                    "Bligg",
+                    "Gölä",
+                    "Luca Hänni"
+                ],
+                "correctAnswer": 0,
+                "praise": "Volltreffer! Baschi feierte im April 2026 Babyglück und sang seinem Sohn gleich «Neus Läbe»!",
+                "correction": "Es war Mundart-Star Baschi mit seinem Song «Neus Läbe»!",
+                "points": 15
+            },
+            {
+                "id": "ny_p_prost_selfie",
+                "type": "photo",
+                "cameraMode": "user",
+                "kidsSolo": false,
+                "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+                "title": "🤳 Selfie 1: Das Generationen-Prost auf 2027!",
+                "question": "Schnappt euch Gläser, Becher oder Kinder-Rimuss, quetscht ALLE Teammitglieder auf EIN gemeinsames Frontkamera-Selfie und zeigt euer strahlendstes «Prost auf 2027!»-Lächeln!",
+                "photoPrompt": "Alle im Team müssen aufs Selfie – tippt noch euren Silvester-Trinkspruch dazu!",
+                "requireCaption": true,
+                "praise": "Prost! Ein geniales Team-Selfie – direkt auf der Live-Silvester-Fotowand gespeichert!",
+                "points": 20
+            },
+            {
+                "id": "ny_sport_olympia26",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+                "title": "⛷️ Schweizer Olympia-Rekord in Milano Cortina 2026",
+                "question": "Im Februar 2026 holte die Schweiz bei den Olympischen Winterspielen in Milano Cortina sagenhafte 23 Medaillen – neuer Schweizer Winterspiele-Rekord! Welcher junge Schweizer Ski-Abfahrer strahlte dort gleich mehrfach mit Olympiagold?",
+                "options": [
+                    "Franjo von Allmen",
+                    "Beat Feuz",
+                    "Didier Cuche",
+                    "Carlo Janka"
+                ],
+                "correctAnswer": 0,
+                "praise": "Goldrichtig! Franjo von Allmen war einer der ganz grossen Schweizer Helden von Milano Cortina 2026!",
+                "correction": "Der junge Schweizer Gold-Abräumer in Milano Cortina 2026 war Franjo von Allmen!",
+                "points": 15
+            },
+            {
+                "id": "ny_k_mario_2026",
+                "type": "quiz",
+                "kidsSolo": true,
+                "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+                "title": "🌟 Kinder-Kinohit 2026 im Weltall",
+                "question": "2026 stürmten Familien und Kinder die Kinos für einen riesigen Animations-Abenteuerfilm im Weltraum: Welcher weltberühmte Videospiel-Held mit roter Mütze und Schnauz flog im «... Galaxy Film» durchs All?",
+                "options": [
+                    "Super Mario",
+                    "SpongeBob Schwammkopf",
+                    "Sonic der Igel",
+                    "Pikachu"
+                ],
+                "correctAnswer": 0,
+                "praise": "Yahoo! «Der Super Mario Galaxy Film» war einer der grössten Kinder- und Familienhits 2026!",
+                "correction": "Es war natürlich Super Mario im «Super Mario Galaxy Film»!",
+                "points": 15
+            },
+            {
+                "id": "ny_klatsch_dicaprio",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+                "title": "🥸 Virales Oscar-Meme 2026",
+                "question": "Bei der 98. Oscar-Verleihung im März 2026 in Los Angeles sorgte Hollywood-Star Leonardo DiCaprio im Publikum plötzlich mit einem neuen Look für unzählige witzige Memes im Internet. Was trug er?",
+                "options": [
+                    "Einen auffälligen neuen Schnauzer",
+                    "Eine knallpinke Skibrille auf dem roten Teppich",
+                    "Eine goldene Ritterrüstung statt Smoking",
+                    "Eine leuchtende grüne Neon-Perücke"
+                ],
+                "correctAnswer": 0,
+                "praise": "Haha, genau! DiCaprios neuer Schnauzer ging bei den Oscars 2026 sofort viral!",
+                "correction": "Leonardo DiCaprio sorgte 2026 mit einem markanten neuen Schnauzer für die Meme-Welle des Abends!",
+                "points": 15
+            },
+            {
+                "id": "ny_kult_esc2026",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+                "title": "🎤 70. Eurovision Song Contest 2026 in Wien",
+                "question": "Im Mai 2026 stieg in Wien das grosse 70. ESC-Jubiläum. Welches Land überraschte ganz Europa mit Sängerin Dara und dem Song «Bangaranga» – und feierte damit den allerersten ESC-Sieg seiner Geschichte?",
+                "options": [
+                    "Bulgarien",
+                    "Schweden",
+                    "Italien",
+                    "Irland"
+                ],
+                "correctAnswer": 0,
+                "praise": "Richtig! Dara holte für Bulgarien mit 516 Punkten den historischen ersten ESC-Titel!",
+                "correction": "Bulgarien gewann 2026 in Wien mit Dara und «Bangaranga» zum allerersten Mal den ESC!",
+                "points": 15
+            },
+            {
+                "id": "ny_p_kinder_grimasse",
+                "type": "photo",
+                "cameraMode": "user",
+                "kidsSolo": true,
+                "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+                "title": "😜 Kinder-Regie-Selfie 2: Die Mega-Grimasse!",
+                "question": "Jetzt übernehmen die Kinder das Kommando über die Handykamera! Alle Jugendlichen und Erwachsenen im Team müssen auf Kommando der Kinder ihre absolut verrückteste Silvester-Grimasse ziehen – und die Kinder schiessen das gemeinsame Selfie!",
+                "photoPrompt": "Alle Zungen raus, Augen schielen oder Backen aufblasen – Klick!",
+                "requireCaption": true,
+                "praise": "Legendär! Dieses Grimassen-Selfie wird das Highlight auf der Silvester-Fotowand!",
+                "points": 20
+            },
+            {
+                "id": "ny_ch_jugendwort26",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+                "title": "🗣️ Schweizer Jugendwort des Jahres 2026",
+                "question": "Perfekt für Jugendliche & Erwachsene zum Diskutieren: Welcher trockene Mundart-Spruch wurde 2026 in der Deutschschweiz zum offiziellen Jugendwort des Jahres gewählt – als kurze Antwort im Sinne von «Das würde mich nerven»?",
+                "options": [
+                    "«würd mi»",
+                    "«mega gschmeidig»",
+                    "«voll uf Zack»",
+                    "«super locker»"
+                ],
+                "correctAnswer": 0,
+                "praise": "Peak! «würd mi» holte 2026 den Titel vor «nöd so deep» und «peak»!",
+                "correction": "Das offizielle Deutschschweizer Jugendwort 2026 lautete ganz kurz und trocken: «würd mi»!",
+                "points": 15
+            },
+            {
+                "id": "ny_klatsch_beckham",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+                "title": "📰 Promi-Klatsch & Familien-Drama 2026",
+                "question": "In den Klatschspalten rund um die Welt gab es 2026 ein riesiges Boulevard-Thema: Welche berühmte britische Promi-Familie sorgte wochenlang für Schlagzeilen wegen eines öffentlichen Familienstreits rund um den ältesten Sohn Brooklyn?",
+                "options": [
+                    "Familie Beckham",
+                    "Familie Clooney",
+                    "Familie Bieber",
+                    "Familie Federer"
+                ],
+                "correctAnswer": 0,
+                "praise": "Klatsch-Profis! Der Familienzwist im Hause Beckham rund um Sohn Brooklyn füllte 2026 alle Magazine!",
+                "correction": "Es ging 2026 um die weltberühmte Familie Beckham und Sohn Brooklyn!",
+                "points": 15
+            },
+            {
+                "id": "ny_kult_spotify26",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+                "title": "🎧 Spotify-Jahrescharts Schweiz 2026",
+                "question": "Welcher lateinamerikanische Weltstar dominierte 2026 die Schweizer Spotify-Charts nach Belieben und schnappte sich mit dem Hit «DtMF» Platz 1 der meistgestreamten Songs der Schweiz?",
+                "options": [
+                    "Bad Bunny",
+                    "Ed Sheeran",
+                    "Robbie Williams",
+                    "Helene Fischer"
+                ],
+                "correctAnswer": 0,
+                "praise": "Musik-Kenner! Bad Bunny holte sich 2026 sowohl Song #1 («DtMF») als auch Album #1 in der Schweiz!",
+                "correction": "Bad Bunny war 2026 mit «DtMF» die klare Nummer 1 der Schweizer Spotify-Jahrescharts!",
+                "points": 15
+            },
+            {
+                "id": "ny_p_klatsch_cover",
+                "type": "photo",
+                "cameraMode": "environment",
+                "kidsSolo": false,
+                "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+                "title": "📸 Foto 3: Euer Promi-Klatsch-Cover 2027!",
+                "question": "Stellt als Team ein dramatisches Schweizer Promi-Magazin-Titelbild nach: Schock-Blick, Paparazzi-Pose, rote-Teppich-Glamour oder heimliches Getuschel!\n\nSchreibt eure lustigste erfundene Klatsch-Schlagzeile für 2027 in die Bildunterschrift!",
+                "photoPrompt": "Drückt auf den Auslöser & erfindet eine legendäre Boulevard-Schlagzeile!",
+                "requireCaption": true,
+                "praise": "Exklusiv-Story im Kasten! Die Paparazzi auf der Fotowand rasten aus!",
+                "points": 20
+            },
+            {
+                "id": "ny_sport_wm2026",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+                "title": "⚽ Fussball-WM 2026 in USA, Kanada & Mexiko",
+                "question": "Die erste Fussball-WM mit 48 Teams brachte der Schweizer Nati einen starken Viertelfinal-Einzug! Doch wer gewann das dramatische Finale in New York gegen Titelverteidiger Argentinien mit 1:0 nach Verlängerung?",
+                "options": [
+                    "Spanien",
+                    "Brasilien",
+                    "Frankreich",
+                    "England"
+                ],
+                "correctAnswer": 0,
+                "praise": "Olé! Spanien holte sich im Juli 2026 gegen Argentinien seinen zweiten Weltmeistertitel!",
+                "correction": "Spanien besiegte Argentinien nach Verlängerung und wurde Fussball-Weltmeister 2026!",
+                "points": 15
+            },
+            {
+                "id": "ny_k_code_stern",
+                "type": "riddle",
+                "kidsSolo": true,
+                "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+                "title": "⭐ Kinder-Geheimcode aus 5 Wörtern",
+                "question": "Nehmt von jeder Antwort immer nur den ALLERERSTEN Buchstaben und lest sie der Reihe nach als ein 5-Buchstaben-Wort:\n\n1. Tier ohne Beine, das «Ssssss» zischt\n2. Grosse orange-schwarz gestreifte Raubkatze\n3. Riesiges graues Landtier mit langem Rüssel\n4. Bunter Bogen am Himmel nach Sonne und Regen\n5. Grosses graues Tier mit Horn auf der Nase\n\nWelches leuchtende Wort entsteht?",
+                "inputPlaceholder": "Lösungswort eintippen...",
+                "acceptedAnswers": [
+                    "stern",
+                    "der stern",
+                    "ein stern"
+                ],
+                "praise": "Super gelöst! Schlange – Tiger – Elefant – Regenbogen – Nashorn ergibt STERN!",
+                "correction": "Die Anfangsbuchstaben von Schlange, Tiger, Elefant, Regenbogen und Nashorn ergeben STERN!",
+                "points": 20
+            },
+            {
+                "id": "ny_sport_hockey26",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+                "title": "🏒 Heim-Eishockey-WM 2026 in Zürich & Fribourg",
+                "question": "Im Mai 2026 bebten die Stadien in Zürich und Fribourg: Die Schweizer Eishockey-Nati gewann bei ihrer Heim-WM nach einem Krimi gegen Finnland Silber – und schaffte direkt danach trotzdem eine historische Premiere. Welche?",
+                "options": [
+                    "Die Schweiz übernahm erstmals in ihrer Geschichte Platz 1 der Eishockey-Weltrangliste",
+                    "Das Turnier wurde als erstes Spiel überhaupt auf echtem See-Eis beendet",
+                    "Die Nati erhielt automatisch ein Freilos direkt für den WM-Final 2027",
+                    "Der Spielpuck wurde nach dem Finale im Zürcher Zoo ausgestellt"
+                ],
+                "correctAnswer": 0,
+                "praise": "Hopp Schwiiz! Dank drei WM-Finals in Folge kletterte die Schweiz 2026 erstmals auf Weltranglisten-Platz 1!",
+                "correction": "Trotz knapper Final-Niederlage übernahm die Schweiz nach der Heim-WM erstmals Platz 1 der IIHF-Weltrangliste!",
+                "points": 15
+            },
+            {
+                "id": "ny_p_olympia_jubel",
+                "type": "photo",
+                "cameraMode": "environment",
+                "kidsSolo": false,
+                "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+                "title": "🏅 Foto 4: Goldmedaillen-Siegerehrung!",
+                "question": "Jetzt wird gejubelt wie bei den 23 Schweizer Olympia-Medaillen 2026! Eine Person aus eurem Team stellt sich aufs «Gold-Podest» – zum Beispiel ein Kissen, Hocker oder eine Treppenstufe – und beisst in eine imaginäre Medaille, während alle anderen wie Fans im Zielraum toben!",
+                "photoPrompt": "Kissen oder Stufe suchen, Gold-Pose einnehmen und Jubel-Foto knipsen!",
+                "requireCaption": true,
+                "praise": "Goldmedaille in der B-Note! Direkt auf eure Live-Silvester-Fotowand hochgeladen!",
+                "points": 20
+            },
+            {
+                "id": "ny_ch_hochzeit_ski",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+                "title": "💍 Schweizer Ski-Traumhochzeit 2026",
+                "question": "Nach ihrem Rücktritt vom Spitzensport feierte eine bekannte Schweizer Ski-Abfahrerin im Oktober 2026 ihre Traumhochzeit vor herrlicher Bergkulisse – mit zahlreichen Ski-Kolleginnen wie Michelle Gisin unter den Gästen. Wer gab das Ja-Wort?",
+                "options": [
+                    "Joana Hählen",
+                    "Wendy Holdener",
+                    "Corinne Suter",
+                    "Camille Rast"
+                ],
+                "correctAnswer": 0,
+                "praise": "Romantisch & gewusst! Joana Hählen feierte im Oktober 2026 ihre Berg-Traumhochzeit!",
+                "correction": "Es war die ehemalige Schweizer Ski-Abfahrerin Joana Hählen!",
+                "points": 15
+            },
+            {
+                "id": "ny_r_code_prost",
+                "type": "riddle",
+                "kidsSolo": false,
+                "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+                "title": "🔐 Der 5-Buchstaben-Jahresrückblick-Code",
+                "question": "Kombiniert gemeinsam aus allen Generationen! Nehmt jeweils nur den ALLERERSTEN Buchstaben jeder Antwort:\n\n1. US-Rocksängerin, die 2026 überraschend ihre Trennung von Carey Hart bekannt gab\n2. Steigt an Silvester um Mitternacht bunt leuchtend in den Nachthimmel\n3. Berühmte goldene Film-Trophäe, die im März 2026 zum 98. Mal verliehen wurde\n4. Land, das im Juli 2026 die Fussball-Weltmeisterschaft gewann\n5. Kurzvideo-App für vertikale Handy-Clips mit schwarzem Musiknoten-Logo\n\nWelcher klassische Silvester-Ruf entsteht?",
+                "inputPlaceholder": "5-Buchstaben-Ruf eingeben...",
+                "acceptedAnswers": [
+                    "prost",
+                    "prost!"
+                ],
+                "praise": "PROST! Pink – Rakete – Oscar – Spanien – TikTok! Perfekt kombiniert!",
+                "correction": "Die Anfangsbuchstaben von Pink, Rakete, Oscar, Spanien und TikTok ergeben PROST!",
+                "points": 20
+            },
+            {
+                "id": "ny_2027_crans",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+                "title": "🎿 Schweizer Sport-Megahighlight im Februar 2027",
+                "question": "Schon in wenigen Wochen wartet das grösste Winter-Heimfest des Jahres 2027! Genau 40 Jahre nach dem legendären Skifest von 1987 kehren die Alpinen Ski-Weltmeisterschaften im Februar 2027 ins Wallis zurück. In welchem Ort steigen die Rennen?",
+                "options": [
+                    "Crans-Montana",
+                    "St. Moritz",
+                    "Wengen",
+                    "Adelboden"
+                ],
+                "correctAnswer": 0,
+                "praise": "Heimspiel! Vom 1. bis 14. Februar 2027 wird Crans-Montana zum Mittelpunkt der Skiwelt!",
+                "correction": "Die Alpine Ski-WM 2027 findet im Februar im Walliser Ferienort Crans-Montana statt!",
+                "points": 15
+            },
+            {
+                "id": "ny_p_kinder_rakete",
+                "type": "photo",
+                "cameraMode": "environment",
+                "kidsSolo": true,
+                "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+                "title": "🚀 Kinder-Regie-Foto 5: Die menschliche Silvester-Rakete!",
+                "question": "Noch einmal Kinder-Power! Die Kinder im Team dirigieren alle Jugendlichen & Erwachsenen so, dass euer ganzes Team zusammen wie eine startende Silvester-Rakete oder ein explodierendes Feuerwerk aussieht – alle Arme hoch in die Luft und Foto schiessen!",
+                "photoPrompt": "3 – 2 – 1 – Zündung! Knipst eure menschliche Silvester-Rakete!",
+                "requireCaption": true,
+                "praise": "WOOOSH! Was für ein Feuerwerk – ab auf die Silvester-Fotowand damit!",
+                "points": 20
+            },
+            {
+                "id": "ny_2027_sternzeichen",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+                "title": "🏮 Chinesisches Horoskop für 2027",
+                "question": "Am 6. Februar 2027 endet im chinesischen Kalender das rasante Jahr des Feuer-Pferdes. Welches Tier prägt laut chinesischem Tierkreis das neue Jahr 2027 – und steht für Kreativität, Harmonie und Zusammenhalt?",
+                "options": [
+                    "Die Feuer-Ziege (auch Schaf genannt)",
+                    "Der Wasser-Drache",
+                    "Der Gold-Tiger",
+                    "Der Metall-Hase"
+                ],
+                "correctAnswer": 0,
+                "praise": "Stark! 2027 ist das chinesische Jahr der Feuer-Ziege – beste Aussichten für Zusammenhalt!",
+                "correction": "Ab dem 6. Februar 2027 beginnt im chinesischen Kalender das Jahr der Feuer-Ziege!",
+                "points": 15
+            },
+            {
+                "id": "ny_2027_finsternis",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+                "title": "🌑 Jahrhundert-Spektakel am Himmel im August 2027",
+                "question": "Rot im Kalender für den 2. August 2027 anstreichen! Auf welches aussergewöhnliche Naturschauspiel freuen sich Sternenfans, das Südspanien und Ägypten für über 6 Minuten verdunkelt und auch in der Schweiz partiell sichtbar ist?",
+                "options": [
+                    "Eine spektakuläre totale Sonnenfinsternis",
+                    "Ein rosafarbener Vollmond, der drei ganze Tage nicht untergeht",
+                    "Die Rückkehr des Halleyschen Kometen dicht über den Alpen",
+                    "Ein weltweiter Schneesturm mitten im Hochsommer"
+                ],
+                "correctAnswer": 0,
+                "praise": "Astronomie-Profis! Am 2. August 2027 erwartet uns eine der längsten Sonnenfinsternisse dieses Jahrhunderts!",
+                "correction": "Am 2. August 2027 findet eine beeindruckende Sonnenfinsternis statt!",
+                "points": 15
+            },
+            {
+                "id": "ny_k_handtuch",
+                "type": "brainteaser",
+                "answerMode": "choice",
+                "kidsSolo": true,
+                "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+                "title": "🛁 Kinder-Scherzrätsel ohne Hilfe",
+                "question": "Ein geniales Rätsel, bei dem Kinder oft viel schneller schalten als die Erwachsenen:\n\nWas wird immer nasser, je mehr es trocknet?",
+                "options": [
+                    "Ein Handtuch",
+                    "Ein Regenschirm",
+                    "Ein Goldfisch",
+                    "Eine Regenwolke"
+                ],
+                "correctAnswer": 0,
+                "praise": "Haha, genau! Je mehr ein Handtuch abtrocknet, desto nasser wird es selbst!",
+                "correction": "Ganz klar: Ein Handtuch wird umso nasser, je mehr es abtrocknet!",
+                "points": 15
+            },
+            {
+                "id": "ny_p_vorsatz_selfie",
+                "type": "photo",
+                "cameraMode": "user",
+                "kidsSolo": false,
+                "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+                "title": "🤳 Selfie 6: Euer Neujahrs-Vorsatz für 2027!",
+                "question": "Finale Selfie-Mission vor der Zeitkapsel! Schnappt euch einen witzigen Gegenstand aus der Party-Umgebung, macht ein letztes strahlendes Team-Selfie damit und verratet in der Bildunterschrift euren ehrlichsten oder lustigsten Neujahrs-Vorsatz für 2027!",
+                "photoPrompt": "Alle Köpfe zusammenstecken, Gegenstand hochhalten & Vorsatz eintippen!",
+                "requireCaption": true,
+                "praise": "Unvergesslich! Alle 6 Foto- & Selfie-Erinnerungen sind gesichert – jetzt ab zur Zeitkapsel 2027!",
+                "points": 20
+            },
+            {
+                "id": "ny_r_anagramm_feuerwerk",
+                "type": "riddle",
+                "kidsSolo": false,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🎆 Verdrehter Mitternachts-Code",
+                "question": "Ein Silvester-Zauber hat alle Buchstaben dieses klassischen Neujahrs-Wortes wild durcheinandergewürfelt:\n\nK  –  U  –  R  –  E  –  W  –  E  –  F  –  R  –  E\n\nSetzt alle Buchstaben wieder richtig zusammen – welches Wort erleuchtet die Nacht?",
+                "inputPlaceholder": "Lösungswort eingeben...",
+                "acceptedAnswers": [
+                    "feuerwerk",
+                    "das feuerwerk",
+                    "ein feuerwerk"
+                ],
+                "praise": "BOOM! FEUERWERK blitzschnell entwirrt!",
+                "correction": "Alle Buchstaben richtig geordnet ergeben: FEUERWERK!",
+                "points": 20
+            },
+            {
+                "id": "ny_k_wombat",
+                "type": "quiz",
+                "kidsSolo": true,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🐾 Verrückter Kinder-Tier-Funfact",
+                "question": "Unglaublich, aber 100 % echt: Welches knuffige Tier in Australien macht tatsächlich würfelförmige Häufchen, damit sie nicht den Hügel hinunterrollen?",
+                "options": [
+                    "Der Wombat",
+                    "Der Pinguin",
+                    "Das Känguru",
+                    "Der Koala"
+                ],
+                "correctAnswer": 0,
+                "praise": "Haha, stimmt wirklich! Der Wombat ist das einzige bekannte Tier mit Würfel-Häufchen!",
+                "correction": "Kein Scherz: Der australische Wombat macht wirklich würfelförmige Häufchen!",
+                "points": 15
+            },
+            {
+                "id": "ny_2027_esc2027",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🎶 ESC 2027 am Schwarzen Meer",
+                "question": "Nach Bulgariens Überraschungssieg 2026 findet der ESC im Mai 2027 am Schwarzen Meer statt – aber NICHT in der Hauptstadt Sofia! Welche bulgarische Hafenstadt erhielt den Zuschlag?",
+                "options": [
+                    "Burgas",
+                    "Varna",
+                    "Plovdiv",
+                    "Dubrovnik"
+                ],
+                "correctAnswer": 0,
+                "praise": "Top informiert! Im Mai 2027 steigt das ESC-Finale in der Arena Burgas!",
+                "correction": "Die Hafenstadt Burgas am Schwarzen Meer richtet den ESC 2027 aus!",
+                "points": 15
+            },
+            {
+                "id": "ny_2027_bundespraes",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🇨🇭 Neuer Schweizer Bundespräsident 2027",
+                "question": "Neben den National- und Ständeratswahlen im Oktober 2027 gibt es ab dem 1. Januar 2027 auch einen neuen Schweizer Bundespräsidenten unter dem Motto «Brücken bauen». Wer übernimmt das Amt?",
+                "options": [
+                    "Ignazio Cassis",
+                    "Albert Rösti",
+                    "Guy Parmelin",
+                    "Beat Jans"
+                ],
+                "correctAnswer": 0,
+                "praise": "Politik-Ass! Bundesrat Ignazio Cassis ist 2027 Schweizer Bundespräsident!",
+                "correction": "Ignazio Cassis übernimmt ab dem 1. Januar 2027 das Bundespräsidium!",
+                "points": 15
+            },
+            {
+                "id": "ny_sport_awards26",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🏆 Schweizer Sports Awards am 3. Januar 2027",
+                "question": "Schon in wenigen Tagen am 3. Januar 2027 werden auf SRF die «Sports Awards 2026» verliehen! Welcher überraschende Schweizer Fussballclub ist neben der Fussball- und der Eishockey-Nati als «Team des Jahres» nominiert?",
+                "options": [
+                    "FC Thun",
+                    "FC Aarau",
+                    "FC Vaduz",
+                    "FC Schaffhausen"
+                ],
+                "correctAnswer": 0,
+                "praise": "Volltreffer! Der FC Thun steht neben den beiden Nationalteams zur Wahl!",
+                "correction": "Der FC Thun wurde als «Team des Jahres 2026» nominiert!",
+                "points": 15
+            },
+            {
+                "id": "ny_kult_spiderman26",
+                "type": "quiz",
+                "kidsSolo": false,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🕷️ Kino-Kassenmagnet Nr. 1 im Jahr 2026",
+                "question": "Welcher Superheld schwang sich 2026 mit seinem neuen Kinofilm «Brand New Day» weltweit unangefochten auf Platz 1 der Kino-Jahrescharts?",
+                "options": [
+                    "Spider-Man",
+                    "Batman",
+                    "Superman",
+                    "Iron Man"
+                ],
+                "correctAnswer": 0,
+                "praise": "Bingo! «Spider-Man: Brand New Day» war der erfolgreichste Blockbuster 2026!",
+                "correction": "Spider-Man landete 2026 mit «Brand New Day» auf Platz 1 der weltweiten Kinocharts!",
+                "points": 15
+            },
+            {
+                "id": "ny_p_vip_selfie",
+                "type": "photo",
+                "cameraMode": "user",
+                "kidsSolo": false,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🕶️ Bonus-Selfie 7: Das VIP-Nachbarteam-Selfie!",
+                "question": "Schnappt euch kurz die Gastgeberin, den Gastgeber oder zwei Leute aus einem ANDEREN Team und macht ein gemeinsames Silvester-Friedens-Selfie!",
+                "photoPrompt": "Kurz die Konkurrenz schnappen & gemeinsam lächeln!",
+                "requireCaption": true,
+                "praise": "Fairplay & Mega-Selfie für die Fotowand!",
+                "points": 20
+            },
+            {
+                "id": "ny_p_dance_freeze",
+                "type": "photo",
+                "cameraMode": "environment",
+                "kidsSolo": false,
+                "stage": "Bonus-Silvester-Deck",
+                "title": "🕺 Bonus-Foto 8: Eingefrorene Tanzfläche!",
+                "question": "Alle in eurem Team frieren gleichzeitig mitten in ihrem wildesten Silvester-Dance-Move ein – je verrückter die Pose, desto besser fürs Foto!",
+                "photoPrompt": "Alle gleichzeitig einfrieren – und Klick!",
+                "requireCaption": true,
+                "praise": "Reif für die Silvester-Disco-Fotowand!",
+                "points": 20
+            }
+        ]
+    }
+};
+
+window.ESCAPE_DEFAULT_CONFIG = {
+    "configUpdatedAt": 1797701117984,
+    "activePoolPreset": "silvester2027",
+    "gameTitle": "Operation Countdown 2027",
+    "gameSubtitle": "Willkommen zur Silvesterparty 2026 ➔ 2027!\nUnsere Neujahrs-Zeitkapsel hat sich verriegelt: Knackt im Team in max. 45 Minuten 24 Stationen rund um den Jahresrückblick 2026, den Ausblick auf 2027, witzige Selfies & spezielle Kinder-Missionen!",
+    "youngerGuestsNote": "🌟 Hinweis für Familien & Kinder: Im Spiel warten 6 speziell markierte «KINDER-MISSIONEN» – gebt dort unbedingt das Handy den Kindern, sie lösen diese ganz ohne Hilfe! Bei den 2026/2027-Fragen kombiniert ihr alle Generationen zusammen.",
+    "birthdayName": "Silvester-Crew",
+    "birthdayAge": 2027,
+    "maxTimeMinutes": 45,
+    "minGroupSize": 2,
+    "maxGroupSize": 5,
+    "passingPercentage": 70,
+    "allowSkipAfterTries": 4,
+    "supabaseUrl": "https://jxosfkupujlselogascj.supabase.co",
+    "supabaseAnonKey": "sb_publishable_Hdmn0Prg5AO66K-Dys8k8A_M02FeDNm",
+    "supabaseBucket": "silvester-photos",
+    "supabaseConfigId": "silvester-2026-2027",
+    "ntfyTopic": "silvester-countdown-2027",
+    "ntfyEnabled": false,
+    "treasure": {
+        "style": "vault",
+        "vaultCode": "2027",
+        "title": "🎆 Zeitkapsel 2027 erfolgreich geknackt!",
+        "storyMessage": "Grandiose Teamleistung, «{team}»! Ob Kinder, Jugendliche oder Erwachsene – ihr habt 2026 gemeinsam gemeistert, geniale Silvester-Selfies für die Fotowand geliefert und das Tor ins Jahr 2027 aufgestossen!",
+        "imageUrl": "",
+        "imageCaption": "Offizielle Silvester-Helden 2026 ➔ 2027!"
+    },
+    "reward": {
+        "badgeText": "🥂 OFFIZIELLER SILVESTER-GEWINNERPASS 2027",
+        "title": "🎁 Eure Team-Belohnung: Mitternachts-Schatzbox & Kinder-Überraschung!",
+        "description": "Zeigt diesen freigeschalteten Bildschirm als komplettes Team beim Gastgeber vor!\n\nAuf euer Team warten:\n• 🥂 Neujahrs-Anstossen & sofortiger Musikwunsch für die Party-Playlist\n• 🎇 Für alle Kinder im Team: Griff in die Silvester-Überraschungsbox & Wunderkerzen\n• 📸 Eure besten Selfies gleich gross auf der Live-Fotowand!",
+        "redeemCode": "PROST-2027-CREW",
+        "pickupHint": "📍 Einlöse-Ort: Meldet euch gemeinsam beim Gastgeber mit dem Codewort «Happy 2027!»",
+        "imageUrl": "",
+        "imageCaption": "",
+        "consolationTitle": "✨ Stark durchs Jahr 2026 gerätselt!",
+        "consolationText": "Für alle 4 Zeitkapsel-Ziffern hat es ganz knapp nicht gereicht – aber eure genialen Silvester-Selfies auf der Fotowand sind unbezahlbar! Holt euch trotzdem eine kleine Überraschung beim Gastgeber ab."
+    },
+    "selectedTaskIds": [
+        "ny_k_emoji_kino",
+        "ny_ch_baschi_baby",
+        "ny_p_prost_selfie",
+        "ny_sport_olympia26",
+        "ny_k_mario_2026",
+        "ny_klatsch_dicaprio",
+        "ny_kult_esc2026",
+        "ny_p_kinder_grimasse",
+        "ny_ch_jugendwort26",
+        "ny_klatsch_beckham",
+        "ny_kult_spotify26",
+        "ny_p_klatsch_cover",
+        "ny_sport_wm2026",
+        "ny_k_code_stern",
+        "ny_sport_hockey26",
+        "ny_p_olympia_jubel",
+        "ny_ch_hochzeit_ski",
+        "ny_r_code_prost",
+        "ny_2027_crans",
+        "ny_p_kinder_rakete",
+        "ny_2027_sternzeichen",
+        "ny_2027_finsternis",
+        "ny_k_handtuch",
+        "ny_p_vorsatz_selfie"
+    ]
+};
+
+window.ESCAPE_TASK_POOL = [
+    {
+        "id": "ny_k_emoji_kino",
+        "type": "riddle",
+        "kidsSolo": true,
+        "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+        "title": "🦁 Emoji-Kino für die Kinder",
+        "question": "Schaut euch diese 4 Emojis genau an:\n\n🦁   👑   🌅   🎶\n\nEin kleiner Löwenjunge namens Simba wächst auf und wird am Ende der stolze Herrscher über die Savanne.\n\nWie heisst dieser berühmte Film?",
+        "inputPlaceholder": "Filmtitel eintippen...",
+        "acceptedAnswers": [
+            "der könig der löwen",
+            "könig der löwen",
+            "der koenig der loewen",
+            "koenig der loewen",
+            "löwenkönig",
+            "loewenkoenig",
+            "lion king",
+            "the lion king"
+        ],
+        "praise": "BÄM! «Der König der Löwen» – super gemacht von den Kindern!",
+        "correction": "Der gesuchte Film war natürlich «Der König der Löwen»!",
+        "points": 15
+    },
+    {
+        "id": "ny_ch_baschi_baby",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+        "title": "🍼 Schweizer Promi-Babyglück 2026",
+        "question": "Im Schweizer Showbiz gab es 2026 gleich mehrfach Nachwuchs! Welcher berühmte Schweizer Mundart-Sänger wurde im April 2026 zusammen mit Alana Netzer Vater von Sohn Lennon Ron – und widmete ihm sofort den Song «Neus Läbe»?",
+        "options": [
+            "Baschi",
+            "Bligg",
+            "Gölä",
+            "Luca Hänni"
+        ],
+        "correctAnswer": 0,
+        "praise": "Volltreffer! Baschi feierte im April 2026 Babyglück und sang seinem Sohn gleich «Neus Läbe»!",
+        "correction": "Es war Mundart-Star Baschi mit seinem Song «Neus Läbe»!",
+        "points": 15
+    },
+    {
+        "id": "ny_p_prost_selfie",
+        "type": "photo",
+        "cameraMode": "user",
+        "kidsSolo": false,
+        "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+        "title": "🤳 Selfie 1: Das Generationen-Prost auf 2027!",
+        "question": "Schnappt euch Gläser, Becher oder Kinder-Rimuss, quetscht ALLE Teammitglieder auf EIN gemeinsames Frontkamera-Selfie und zeigt euer strahlendstes «Prost auf 2027!»-Lächeln!",
+        "photoPrompt": "Alle im Team müssen aufs Selfie – tippt noch euren Silvester-Trinkspruch dazu!",
+        "requireCaption": true,
+        "praise": "Prost! Ein geniales Team-Selfie – direkt auf der Live-Silvester-Fotowand gespeichert!",
+        "points": 20
+    },
+    {
+        "id": "ny_sport_olympia26",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+        "title": "⛷️ Schweizer Olympia-Rekord in Milano Cortina 2026",
+        "question": "Im Februar 2026 holte die Schweiz bei den Olympischen Winterspielen in Milano Cortina sagenhafte 23 Medaillen – neuer Schweizer Winterspiele-Rekord! Welcher junge Schweizer Ski-Abfahrer strahlte dort gleich mehrfach mit Olympiagold?",
+        "options": [
+            "Franjo von Allmen",
+            "Beat Feuz",
+            "Didier Cuche",
+            "Carlo Janka"
+        ],
+        "correctAnswer": 0,
+        "praise": "Goldrichtig! Franjo von Allmen war einer der ganz grossen Schweizer Helden von Milano Cortina 2026!",
+        "correction": "Der junge Schweizer Gold-Abräumer in Milano Cortina 2026 war Franjo von Allmen!",
+        "points": 15
+    },
+    {
+        "id": "ny_k_mario_2026",
+        "type": "quiz",
+        "kidsSolo": true,
+        "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+        "title": "🌟 Kinder-Kinohit 2026 im Weltall",
+        "question": "2026 stürmten Familien und Kinder die Kinos für einen riesigen Animations-Abenteuerfilm im Weltraum: Welcher weltberühmte Videospiel-Held mit roter Mütze und Schnauz flog im «... Galaxy Film» durchs All?",
+        "options": [
+            "Super Mario",
+            "SpongeBob Schwammkopf",
+            "Sonic der Igel",
+            "Pikachu"
+        ],
+        "correctAnswer": 0,
+        "praise": "Yahoo! «Der Super Mario Galaxy Film» war einer der grössten Kinder- und Familienhits 2026!",
+        "correction": "Es war natürlich Super Mario im «Super Mario Galaxy Film»!",
+        "points": 15
+    },
+    {
+        "id": "ny_klatsch_dicaprio",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 1: Silvester-Warm-up & Kinder-Power",
+        "title": "🥸 Virales Oscar-Meme 2026",
+        "question": "Bei der 98. Oscar-Verleihung im März 2026 in Los Angeles sorgte Hollywood-Star Leonardo DiCaprio im Publikum plötzlich mit einem neuen Look für unzählige witzige Memes im Internet. Was trug er?",
+        "options": [
+            "Einen auffälligen neuen Schnauzer",
+            "Eine knallpinke Skibrille auf dem roten Teppich",
+            "Eine goldene Ritterrüstung statt Smoking",
+            "Eine leuchtende grüne Neon-Perücke"
+        ],
+        "correctAnswer": 0,
+        "praise": "Haha, genau! DiCaprios neuer Schnauzer ging bei den Oscars 2026 sofort viral!",
+        "correction": "Leonardo DiCaprio sorgte 2026 mit einem markanten neuen Schnauzer für die Meme-Welle des Abends!",
+        "points": 15
+    },
+    {
+        "id": "ny_kult_esc2026",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+        "title": "🎤 70. Eurovision Song Contest 2026 in Wien",
+        "question": "Im Mai 2026 stieg in Wien das grosse 70. ESC-Jubiläum. Welches Land überraschte ganz Europa mit Sängerin Dara und dem Song «Bangaranga» – und feierte damit den allerersten ESC-Sieg seiner Geschichte?",
+        "options": [
+            "Bulgarien",
+            "Schweden",
+            "Italien",
+            "Irland"
+        ],
+        "correctAnswer": 0,
+        "praise": "Richtig! Dara holte für Bulgarien mit 516 Punkten den historischen ersten ESC-Titel!",
+        "correction": "Bulgarien gewann 2026 in Wien mit Dara und «Bangaranga» zum allerersten Mal den ESC!",
+        "points": 15
+    },
+    {
+        "id": "ny_p_kinder_grimasse",
+        "type": "photo",
+        "cameraMode": "user",
+        "kidsSolo": true,
+        "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+        "title": "😜 Kinder-Regie-Selfie 2: Die Mega-Grimasse!",
+        "question": "Jetzt übernehmen die Kinder das Kommando über die Handykamera! Alle Jugendlichen und Erwachsenen im Team müssen auf Kommando der Kinder ihre absolut verrückteste Silvester-Grimasse ziehen – und die Kinder schiessen das gemeinsame Selfie!",
+        "photoPrompt": "Alle Zungen raus, Augen schielen oder Backen aufblasen – Klick!",
+        "requireCaption": true,
+        "praise": "Legendär! Dieses Grimassen-Selfie wird das Highlight auf der Silvester-Fotowand!",
+        "points": 20
+    },
+    {
+        "id": "ny_ch_jugendwort26",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+        "title": "🗣️ Schweizer Jugendwort des Jahres 2026",
+        "question": "Perfekt für Jugendliche & Erwachsene zum Diskutieren: Welcher trockene Mundart-Spruch wurde 2026 in der Deutschschweiz zum offiziellen Jugendwort des Jahres gewählt – als kurze Antwort im Sinne von «Das würde mich nerven»?",
+        "options": [
+            "«würd mi»",
+            "«mega gschmeidig»",
+            "«voll uf Zack»",
+            "«super locker»"
+        ],
+        "correctAnswer": 0,
+        "praise": "Peak! «würd mi» holte 2026 den Titel vor «nöd so deep» und «peak»!",
+        "correction": "Das offizielle Deutschschweizer Jugendwort 2026 lautete ganz kurz und trocken: «würd mi»!",
+        "points": 15
+    },
+    {
+        "id": "ny_klatsch_beckham",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+        "title": "📰 Promi-Klatsch & Familien-Drama 2026",
+        "question": "In den Klatschspalten rund um die Welt gab es 2026 ein riesiges Boulevard-Thema: Welche berühmte britische Promi-Familie sorgte wochenlang für Schlagzeilen wegen eines öffentlichen Familienstreits rund um den ältesten Sohn Brooklyn?",
+        "options": [
+            "Familie Beckham",
+            "Familie Clooney",
+            "Familie Bieber",
+            "Familie Federer"
+        ],
+        "correctAnswer": 0,
+        "praise": "Klatsch-Profis! Der Familienzwist im Hause Beckham rund um Sohn Brooklyn füllte 2026 alle Magazine!",
+        "correction": "Es ging 2026 um die weltberühmte Familie Beckham und Sohn Brooklyn!",
+        "points": 15
+    },
+    {
+        "id": "ny_kult_spotify26",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+        "title": "🎧 Spotify-Jahrescharts Schweiz 2026",
+        "question": "Welcher lateinamerikanische Weltstar dominierte 2026 die Schweizer Spotify-Charts nach Belieben und schnappte sich mit dem Hit «DtMF» Platz 1 der meistgestreamten Songs der Schweiz?",
+        "options": [
+            "Bad Bunny",
+            "Ed Sheeran",
+            "Robbie Williams",
+            "Helene Fischer"
+        ],
+        "correctAnswer": 0,
+        "praise": "Musik-Kenner! Bad Bunny holte sich 2026 sowohl Song #1 («DtMF») als auch Album #1 in der Schweiz!",
+        "correction": "Bad Bunny war 2026 mit «DtMF» die klare Nummer 1 der Schweizer Spotify-Jahrescharts!",
+        "points": 15
+    },
+    {
+        "id": "ny_p_klatsch_cover",
+        "type": "photo",
+        "cameraMode": "environment",
+        "kidsSolo": false,
+        "stage": "Sektor 2: 2026 – Promis, Klatsch & Kultur",
+        "title": "📸 Foto 3: Euer Promi-Klatsch-Cover 2027!",
+        "question": "Stellt als Team ein dramatisches Schweizer Promi-Magazin-Titelbild nach: Schock-Blick, Paparazzi-Pose, rote-Teppich-Glamour oder heimliches Getuschel!\n\nSchreibt eure lustigste erfundene Klatsch-Schlagzeile für 2027 in die Bildunterschrift!",
+        "photoPrompt": "Drückt auf den Auslöser & erfindet eine legendäre Boulevard-Schlagzeile!",
+        "requireCaption": true,
+        "praise": "Exklusiv-Story im Kasten! Die Paparazzi auf der Fotowand rasten aus!",
+        "points": 20
+    },
+    {
+        "id": "ny_sport_wm2026",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+        "title": "⚽ Fussball-WM 2026 in USA, Kanada & Mexiko",
+        "question": "Die erste Fussball-WM mit 48 Teams brachte der Schweizer Nati einen starken Viertelfinal-Einzug! Doch wer gewann das dramatische Finale in New York gegen Titelverteidiger Argentinien mit 1:0 nach Verlängerung?",
+        "options": [
+            "Spanien",
+            "Brasilien",
+            "Frankreich",
+            "England"
+        ],
+        "correctAnswer": 0,
+        "praise": "Olé! Spanien holte sich im Juli 2026 gegen Argentinien seinen zweiten Weltmeistertitel!",
+        "correction": "Spanien besiegte Argentinien nach Verlängerung und wurde Fussball-Weltmeister 2026!",
+        "points": 15
+    },
+    {
+        "id": "ny_k_code_stern",
+        "type": "riddle",
+        "kidsSolo": true,
+        "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+        "title": "⭐ Kinder-Geheimcode aus 5 Wörtern",
+        "question": "Nehmt von jeder Antwort immer nur den ALLERERSTEN Buchstaben und lest sie der Reihe nach als ein 5-Buchstaben-Wort:\n\n1. Tier ohne Beine, das «Ssssss» zischt\n2. Grosse orange-schwarz gestreifte Raubkatze\n3. Riesiges graues Landtier mit langem Rüssel\n4. Bunter Bogen am Himmel nach Sonne und Regen\n5. Grosses graues Tier mit Horn auf der Nase\n\nWelches leuchtende Wort entsteht?",
+        "inputPlaceholder": "Lösungswort eintippen...",
+        "acceptedAnswers": [
+            "stern",
+            "der stern",
+            "ein stern"
+        ],
+        "praise": "Super gelöst! Schlange – Tiger – Elefant – Regenbogen – Nashorn ergibt STERN!",
+        "correction": "Die Anfangsbuchstaben von Schlange, Tiger, Elefant, Regenbogen und Nashorn ergeben STERN!",
+        "points": 20
+    },
+    {
+        "id": "ny_sport_hockey26",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+        "title": "🏒 Heim-Eishockey-WM 2026 in Zürich & Fribourg",
+        "question": "Im Mai 2026 bebten die Stadien in Zürich und Fribourg: Die Schweizer Eishockey-Nati gewann bei ihrer Heim-WM nach einem Krimi gegen Finnland Silber – und schaffte direkt danach trotzdem eine historische Premiere. Welche?",
+        "options": [
+            "Die Schweiz übernahm erstmals in ihrer Geschichte Platz 1 der Eishockey-Weltrangliste",
+            "Das Turnier wurde als erstes Spiel überhaupt auf echtem See-Eis beendet",
+            "Die Nati erhielt automatisch ein Freilos direkt für den WM-Final 2027",
+            "Der Spielpuck wurde nach dem Finale im Zürcher Zoo ausgestellt"
+        ],
+        "correctAnswer": 0,
+        "praise": "Hopp Schwiiz! Dank drei WM-Finals in Folge kletterte die Schweiz 2026 erstmals auf Weltranglisten-Platz 1!",
+        "correction": "Trotz knapper Final-Niederlage übernahm die Schweiz nach der Heim-WM erstmals Platz 1 der IIHF-Weltrangliste!",
+        "points": 15
+    },
+    {
+        "id": "ny_p_olympia_jubel",
+        "type": "photo",
+        "cameraMode": "environment",
+        "kidsSolo": false,
+        "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+        "title": "🏅 Foto 4: Goldmedaillen-Siegerehrung!",
+        "question": "Jetzt wird gejubelt wie bei den 23 Schweizer Olympia-Medaillen 2026! Eine Person aus eurem Team stellt sich aufs «Gold-Podest» – zum Beispiel ein Kissen, Hocker oder eine Treppenstufe – und beisst in eine imaginäre Medaille, während alle anderen wie Fans im Zielraum toben!",
+        "photoPrompt": "Kissen oder Stufe suchen, Gold-Pose einnehmen und Jubel-Foto knipsen!",
+        "requireCaption": true,
+        "praise": "Goldmedaille in der B-Note! Direkt auf eure Live-Silvester-Fotowand hochgeladen!",
+        "points": 20
+    },
+    {
+        "id": "ny_ch_hochzeit_ski",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+        "title": "💍 Schweizer Ski-Traumhochzeit 2026",
+        "question": "Nach ihrem Rücktritt vom Spitzensport feierte eine bekannte Schweizer Ski-Abfahrerin im Oktober 2026 ihre Traumhochzeit vor herrlicher Bergkulisse – mit zahlreichen Ski-Kolleginnen wie Michelle Gisin unter den Gästen. Wer gab das Ja-Wort?",
+        "options": [
+            "Joana Hählen",
+            "Wendy Holdener",
+            "Corinne Suter",
+            "Camille Rast"
+        ],
+        "correctAnswer": 0,
+        "praise": "Romantisch & gewusst! Joana Hählen feierte im Oktober 2026 ihre Berg-Traumhochzeit!",
+        "correction": "Es war die ehemalige Schweizer Ski-Abfahrerin Joana Hählen!",
+        "points": 15
+    },
+    {
+        "id": "ny_r_code_prost",
+        "type": "riddle",
+        "kidsSolo": false,
+        "stage": "Sektor 3: Sport-Highlights 2026 & Codes",
+        "title": "🔐 Der 5-Buchstaben-Jahresrückblick-Code",
+        "question": "Kombiniert gemeinsam aus allen Generationen! Nehmt jeweils nur den ALLERERSTEN Buchstaben jeder Antwort:\n\n1. US-Rocksängerin, die 2026 überraschend ihre Trennung von Carey Hart bekannt gab\n2. Steigt an Silvester um Mitternacht bunt leuchtend in den Nachthimmel\n3. Berühmte goldene Film-Trophäe, die im März 2026 zum 98. Mal verliehen wurde\n4. Land, das im Juli 2026 die Fussball-Weltmeisterschaft gewann\n5. Kurzvideo-App für vertikale Handy-Clips mit schwarzem Musiknoten-Logo\n\nWelcher klassische Silvester-Ruf entsteht?",
+        "inputPlaceholder": "5-Buchstaben-Ruf eingeben...",
+        "acceptedAnswers": [
+            "prost",
+            "prost!"
+        ],
+        "praise": "PROST! Pink – Rakete – Oscar – Spanien – TikTok! Perfekt kombiniert!",
+        "correction": "Die Anfangsbuchstaben von Pink, Rakete, Oscar, Spanien und TikTok ergeben PROST!",
+        "points": 20
+    },
+    {
+        "id": "ny_2027_crans",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+        "title": "🎿 Schweizer Sport-Megahighlight im Februar 2027",
+        "question": "Schon in wenigen Wochen wartet das grösste Winter-Heimfest des Jahres 2027! Genau 40 Jahre nach dem legendären Skifest von 1987 kehren die Alpinen Ski-Weltmeisterschaften im Februar 2027 ins Wallis zurück. In welchem Ort steigen die Rennen?",
+        "options": [
+            "Crans-Montana",
+            "St. Moritz",
+            "Wengen",
+            "Adelboden"
+        ],
+        "correctAnswer": 0,
+        "praise": "Heimspiel! Vom 1. bis 14. Februar 2027 wird Crans-Montana zum Mittelpunkt der Skiwelt!",
+        "correction": "Die Alpine Ski-WM 2027 findet im Februar im Walliser Ferienort Crans-Montana statt!",
+        "points": 15
+    },
+    {
+        "id": "ny_p_kinder_rakete",
+        "type": "photo",
+        "cameraMode": "environment",
+        "kidsSolo": true,
+        "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+        "title": "🚀 Kinder-Regie-Foto 5: Die menschliche Silvester-Rakete!",
+        "question": "Noch einmal Kinder-Power! Die Kinder im Team dirigieren alle Jugendlichen & Erwachsenen so, dass euer ganzes Team zusammen wie eine startende Silvester-Rakete oder ein explodierendes Feuerwerk aussieht – alle Arme hoch in die Luft und Foto schiessen!",
+        "photoPrompt": "3 – 2 – 1 – Zündung! Knipst eure menschliche Silvester-Rakete!",
+        "requireCaption": true,
+        "praise": "WOOOSH! Was für ein Feuerwerk – ab auf die Silvester-Fotowand damit!",
+        "points": 20
+    },
+    {
+        "id": "ny_2027_sternzeichen",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+        "title": "🏮 Chinesisches Horoskop für 2027",
+        "question": "Am 6. Februar 2027 endet im chinesischen Kalender das rasante Jahr des Feuer-Pferdes. Welches Tier prägt laut chinesischem Tierkreis das neue Jahr 2027 – und steht für Kreativität, Harmonie und Zusammenhalt?",
+        "options": [
+            "Die Feuer-Ziege (auch Schaf genannt)",
+            "Der Wasser-Drache",
+            "Der Gold-Tiger",
+            "Der Metall-Hase"
+        ],
+        "correctAnswer": 0,
+        "praise": "Stark! 2027 ist das chinesische Jahr der Feuer-Ziege – beste Aussichten für Zusammenhalt!",
+        "correction": "Ab dem 6. Februar 2027 beginnt im chinesischen Kalender das Jahr der Feuer-Ziege!",
+        "points": 15
+    },
+    {
+        "id": "ny_2027_finsternis",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+        "title": "🌑 Jahrhundert-Spektakel am Himmel im August 2027",
+        "question": "Rot im Kalender für den 2. August 2027 anstreichen! Auf welches aussergewöhnliche Naturschauspiel freuen sich Sternenfans, das Südspanien und Ägypten für über 6 Minuten verdunkelt und auch in der Schweiz partiell sichtbar ist?",
+        "options": [
+            "Eine spektakuläre totale Sonnenfinsternis",
+            "Ein rosafarbener Vollmond, der drei ganze Tage nicht untergeht",
+            "Die Rückkehr des Halleyschen Kometen dicht über den Alpen",
+            "Ein weltweiter Schneesturm mitten im Hochsommer"
+        ],
+        "correctAnswer": 0,
+        "praise": "Astronomie-Profis! Am 2. August 2027 erwartet uns eine der längsten Sonnenfinsternisse dieses Jahrhunderts!",
+        "correction": "Am 2. August 2027 findet eine beeindruckende Sonnenfinsternis statt!",
+        "points": 15
+    },
+    {
+        "id": "ny_k_handtuch",
+        "type": "brainteaser",
+        "answerMode": "choice",
+        "kidsSolo": true,
+        "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+        "title": "🛁 Kinder-Scherzrätsel ohne Hilfe",
+        "question": "Ein geniales Rätsel, bei dem Kinder oft viel schneller schalten als die Erwachsenen:\n\nWas wird immer nasser, je mehr es trocknet?",
+        "options": [
+            "Ein Handtuch",
+            "Ein Regenschirm",
+            "Ein Goldfisch",
+            "Eine Regenwolke"
+        ],
+        "correctAnswer": 0,
+        "praise": "Haha, genau! Je mehr ein Handtuch abtrocknet, desto nasser wird es selbst!",
+        "correction": "Ganz klar: Ein Handtuch wird umso nasser, je mehr es abtrocknet!",
+        "points": 15
+    },
+    {
+        "id": "ny_p_vorsatz_selfie",
+        "type": "photo",
+        "cameraMode": "user",
+        "kidsSolo": false,
+        "stage": "Sektor 4: Countdown ins neue Jahr 2027",
+        "title": "🤳 Selfie 6: Euer Neujahrs-Vorsatz für 2027!",
+        "question": "Finale Selfie-Mission vor der Zeitkapsel! Schnappt euch einen witzigen Gegenstand aus der Party-Umgebung, macht ein letztes strahlendes Team-Selfie damit und verratet in der Bildunterschrift euren ehrlichsten oder lustigsten Neujahrs-Vorsatz für 2027!",
+        "photoPrompt": "Alle Köpfe zusammenstecken, Gegenstand hochhalten & Vorsatz eintippen!",
+        "requireCaption": true,
+        "praise": "Unvergesslich! Alle 6 Foto- & Selfie-Erinnerungen sind gesichert – jetzt ab zur Zeitkapsel 2027!",
+        "points": 20
+    },
+    {
+        "id": "ny_r_anagramm_feuerwerk",
+        "type": "riddle",
+        "kidsSolo": false,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🎆 Verdrehter Mitternachts-Code",
+        "question": "Ein Silvester-Zauber hat alle Buchstaben dieses klassischen Neujahrs-Wortes wild durcheinandergewürfelt:\n\nK  –  U  –  R  –  E  –  W  –  E  –  F  –  R  –  E\n\nSetzt alle Buchstaben wieder richtig zusammen – welches Wort erleuchtet die Nacht?",
+        "inputPlaceholder": "Lösungswort eingeben...",
+        "acceptedAnswers": [
+            "feuerwerk",
+            "das feuerwerk",
+            "ein feuerwerk"
+        ],
+        "praise": "BOOM! FEUERWERK blitzschnell entwirrt!",
+        "correction": "Alle Buchstaben richtig geordnet ergeben: FEUERWERK!",
+        "points": 20
+    },
+    {
+        "id": "ny_k_wombat",
+        "type": "quiz",
+        "kidsSolo": true,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🐾 Verrückter Kinder-Tier-Funfact",
+        "question": "Unglaublich, aber 100 % echt: Welches knuffige Tier in Australien macht tatsächlich würfelförmige Häufchen, damit sie nicht den Hügel hinunterrollen?",
+        "options": [
+            "Der Wombat",
+            "Der Pinguin",
+            "Das Känguru",
+            "Der Koala"
+        ],
+        "correctAnswer": 0,
+        "praise": "Haha, stimmt wirklich! Der Wombat ist das einzige bekannte Tier mit Würfel-Häufchen!",
+        "correction": "Kein Scherz: Der australische Wombat macht wirklich würfelförmige Häufchen!",
+        "points": 15
+    },
+    {
+        "id": "ny_2027_esc2027",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🎶 ESC 2027 am Schwarzen Meer",
+        "question": "Nach Bulgariens Überraschungssieg 2026 findet der ESC im Mai 2027 am Schwarzen Meer statt – aber NICHT in der Hauptstadt Sofia! Welche bulgarische Hafenstadt erhielt den Zuschlag?",
+        "options": [
+            "Burgas",
+            "Varna",
+            "Plovdiv",
+            "Dubrovnik"
+        ],
+        "correctAnswer": 0,
+        "praise": "Top informiert! Im Mai 2027 steigt das ESC-Finale in der Arena Burgas!",
+        "correction": "Die Hafenstadt Burgas am Schwarzen Meer richtet den ESC 2027 aus!",
+        "points": 15
+    },
+    {
+        "id": "ny_2027_bundespraes",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🇨🇭 Neuer Schweizer Bundespräsident 2027",
+        "question": "Neben den National- und Ständeratswahlen im Oktober 2027 gibt es ab dem 1. Januar 2027 auch einen neuen Schweizer Bundespräsidenten unter dem Motto «Brücken bauen». Wer übernimmt das Amt?",
+        "options": [
+            "Ignazio Cassis",
+            "Albert Rösti",
+            "Guy Parmelin",
+            "Beat Jans"
+        ],
+        "correctAnswer": 0,
+        "praise": "Politik-Ass! Bundesrat Ignazio Cassis ist 2027 Schweizer Bundespräsident!",
+        "correction": "Ignazio Cassis übernimmt ab dem 1. Januar 2027 das Bundespräsidium!",
+        "points": 15
+    },
+    {
+        "id": "ny_sport_awards26",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🏆 Schweizer Sports Awards am 3. Januar 2027",
+        "question": "Schon in wenigen Tagen am 3. Januar 2027 werden auf SRF die «Sports Awards 2026» verliehen! Welcher überraschende Schweizer Fussballclub ist neben der Fussball- und der Eishockey-Nati als «Team des Jahres» nominiert?",
+        "options": [
+            "FC Thun",
+            "FC Aarau",
+            "FC Vaduz",
+            "FC Schaffhausen"
+        ],
+        "correctAnswer": 0,
+        "praise": "Volltreffer! Der FC Thun steht neben den beiden Nationalteams zur Wahl!",
+        "correction": "Der FC Thun wurde als «Team des Jahres 2026» nominiert!",
+        "points": 15
+    },
+    {
+        "id": "ny_kult_spiderman26",
+        "type": "quiz",
+        "kidsSolo": false,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🕷️ Kino-Kassenmagnet Nr. 1 im Jahr 2026",
+        "question": "Welcher Superheld schwang sich 2026 mit seinem neuen Kinofilm «Brand New Day» weltweit unangefochten auf Platz 1 der Kino-Jahrescharts?",
+        "options": [
+            "Spider-Man",
+            "Batman",
+            "Superman",
+            "Iron Man"
+        ],
+        "correctAnswer": 0,
+        "praise": "Bingo! «Spider-Man: Brand New Day» war der erfolgreichste Blockbuster 2026!",
+        "correction": "Spider-Man landete 2026 mit «Brand New Day» auf Platz 1 der weltweiten Kinocharts!",
+        "points": 15
+    },
+    {
+        "id": "ny_p_vip_selfie",
+        "type": "photo",
+        "cameraMode": "user",
+        "kidsSolo": false,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🕶️ Bonus-Selfie 7: Das VIP-Nachbarteam-Selfie!",
+        "question": "Schnappt euch kurz die Gastgeberin, den Gastgeber oder zwei Leute aus einem ANDEREN Team und macht ein gemeinsames Silvester-Friedens-Selfie!",
+        "photoPrompt": "Kurz die Konkurrenz schnappen & gemeinsam lächeln!",
+        "requireCaption": true,
+        "praise": "Fairplay & Mega-Selfie für die Fotowand!",
+        "points": 20
+    },
+    {
+        "id": "ny_p_dance_freeze",
+        "type": "photo",
+        "cameraMode": "environment",
+        "kidsSolo": false,
+        "stage": "Bonus-Silvester-Deck",
+        "title": "🕺 Bonus-Foto 8: Eingefrorene Tanzfläche!",
+        "question": "Alle in eurem Team frieren gleichzeitig mitten in ihrem wildesten Silvester-Dance-Move ein – je verrückter die Pose, desto besser fürs Foto!",
+        "photoPrompt": "Alle gleichzeitig einfrieren – und Klick!",
+        "requireCaption": true,
+        "praise": "Reif für die Silvester-Disco-Fotowand!",
+        "points": 20
+    }
+];
