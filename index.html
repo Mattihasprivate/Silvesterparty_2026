@@ -623,8 +623,25 @@
             </div>
         </header>
 
+        <!-- SPERRBILDSCHIRM (WENN IM EDITOR "NUR TESTVERSION AKTIV" GESCHALTET IST!) -->
+        <section id="screen-locked-real" class="card" style="display: none; text-align: center;">
+            <div style="font-size: 3.2rem; margin-bottom: 10px;">🔒🎆</div>
+            <span class="hero-badge">VORBEREITUNGS-MODUS AKTIV</span>
+            <h1>Echte Silvester-Mission ist noch versiegelt!</h1>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin: 12px 0 20px;">
+                Die echten Silvester-Rätsel werden erst kurz vor der Feier freigeschaltet, damit niemand vorab spicken kann!
+                <br><br>Du wurdest zum Testen eingeladen? Starte hier direkt die <strong>spoilerfreie Testversion</strong> mit komplett anderen Test-Fragen:
+            </p>
+            <button type="button" class="btn-primary" onclick="window.location.search='?test=1'">
+                🧪 Spoilerfreie Testversion starten (8 Test-Stationen)
+            </button>
+        </section>
+
         <!-- SCREEN 1: GRUPPEN-ANMELDUNG (2 BIS MAX. 5 PERSONEN FÜR CA. 25 GÄSTE) -->
         <section id="screen-start" class="card">
+            <div id="test-mode-banner" style="display: none; margin-bottom: 14px; padding: 10px 14px; border-radius: 13px; background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(251,191,36,0.2)); border: 1.5px solid #38bdf8; color: #e0f2fe; font-size: 0.82rem; font-weight: 700; text-align: center;">
+                🧪 TESTVERSION AKTIV • 8 eigene Test-Aufgaben (0 % Spoiler für die echte Silvesterparty!)
+            </div>
             <div style="text-align: center;">
                 <span class="hero-badge" id="start-age-badge">🎆 SILVESTER 2026 ➔ 2027 • TEAM ESCAPE</span>
                 <h1 id="start-title">Operation Countdown 2027</h1>
@@ -684,7 +701,7 @@
 
             <div id="start-error" style="color: #fda4af; font-size: 0.86rem; margin-bottom: 10px; display: none;"></div>
 
-            <button type="button" class="btn-primary" onclick="startNewGame()">
+            <button type="button" id="start-game-btn" class="btn-primary" onclick="startNewGame()">
                 🎆 Silvester-Mission & 45-Min.-Countdown starten
             </button>
 
@@ -859,11 +876,13 @@
     </div>
 
     <script>
-        const LOCAL_SESSION_KEY = 'silvester2027_escape_active_session_v1';
+        let LOCAL_SESSION_KEY = 'silvester2027_escape_active_session_v1';
         const LOCAL_CONFIG_OVERRIDE_KEY = 'silvester2027_escape_editor_config_v1';
+        let IS_TEST_MODE = false;
 
         let CONFIG = JSON.parse(JSON.stringify(window.ESCAPE_DEFAULT_CONFIG || {}));
         let ALL_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TASK_POOL || []));
+        let TEST_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TEST_TASKS || []));
         let ACTIVE_TASKS = [];
         let supabaseClient = null;
 
@@ -933,10 +952,15 @@
 
             CONFIG = JSON.parse(JSON.stringify(window.ESCAPE_DEFAULT_CONFIG || {}));
             ALL_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TASK_POOL || []));
+            TEST_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TEST_TASKS || []));
 
             const currentFileHash = computeConfigHash(window.ESCAPE_DEFAULT_CONFIG);
             const urlParams = new URLSearchParams(window.location.search);
             const isPreviewMode = urlParams.has('preview');
+            IS_TEST_MODE = urlParams.has('test') || urlParams.get('mode') === 'test';
+            if (IS_TEST_MODE) {
+                LOCAL_SESSION_KEY = 'silvester2027_escape_TEST_session_v1';
+            }
 
             if (isPreviewMode) {
                 let appliedOpener = false;
@@ -946,6 +970,9 @@
                         if (live.config) CONFIG = Object.assign({}, CONFIG, JSON.parse(JSON.stringify(live.config)));
                         if (Array.isArray(live.tasks) && live.tasks.length > 0) {
                             ALL_POOL_TASKS = JSON.parse(JSON.stringify(live.tasks));
+                        }
+                        if (Array.isArray(live.testTasks) && live.testTasks.length > 0) {
+                            TEST_POOL_TASKS = JSON.parse(JSON.stringify(live.testTasks));
                         }
                         appliedOpener = true;
                     }
@@ -960,6 +987,7 @@
                                 window.removeEventListener('message', handler);
                                 if (ev.data.config) CONFIG = Object.assign({}, CONFIG, ev.data.config);
                                 if (Array.isArray(ev.data.tasks) && ev.data.tasks.length > 0) ALL_POOL_TASKS = ev.data.tasks;
+                                if (Array.isArray(ev.data.testTasks) && ev.data.testTasks.length > 0) TEST_POOL_TASKS = ev.data.testTasks;
                                 resolve(true);
                             }
                         };
@@ -976,6 +1004,7 @@
                             if (parsed && parsed.config) {
                                 CONFIG = Object.assign({}, CONFIG, parsed.config);
                                 if (Array.isArray(parsed.tasks) && parsed.tasks.length > 0) ALL_POOL_TASKS = parsed.tasks;
+                                if (Array.isArray(parsed.testTasks) && parsed.testTasks.length > 0) TEST_POOL_TASKS = parsed.testTasks;
                             }
                         }
                     } catch (e) { console.warn('Local preview load:', e); }
@@ -992,6 +1021,7 @@
                         if (parsed && parsed.baseFileHash === currentFileHash && localTs > activeTimestamp) {
                             CONFIG = Object.assign({}, CONFIG, parsed.config);
                             if (Array.isArray(parsed.tasks) && parsed.tasks.length > 0) ALL_POOL_TASKS = parsed.tasks;
+                            if (Array.isArray(parsed.testTasks) && parsed.testTasks.length > 0) TEST_POOL_TASKS = parsed.testTasks;
                             activeTimestamp = localTs;
                         } else if (parsed && parsed.baseFileHash !== currentFileHash) {
                             localStorage.removeItem(LOCAL_CONFIG_OVERRIDE_KEY);
@@ -1018,6 +1048,9 @@
                                     if (Array.isArray(data.config.tasks) && data.config.tasks.length > 0) {
                                         ALL_POOL_TASKS = data.config.tasks;
                                     }
+                                    if (Array.isArray(data.config.testTasks) && data.config.testTasks.length > 0) {
+                                        TEST_POOL_TASKS = data.config.testTasks;
+                                    }
                                     initSupabaseClient();
                                 }
                             }
@@ -1026,18 +1059,51 @@
                 }
             }
 
-            CONFIG.maxTimeMinutes = Math.min(45, Math.max(5, parseInt(CONFIG.maxTimeMinutes, 10) || 45));
+            // SPOILER-SPERRE: Wenn im Editor "Nur Testversion aktiv" eingeschaltet ist,
+            // sehen normale Besucher (ohne ?test=1 und ohne ?preview=) NIEMALS die echten Silvester-Fragen!
+            if (!IS_TEST_MODE && !isPreviewMode && CONFIG.testMode && CONFIG.testMode.testOnlyLock) {
+                document.getElementById('screen-start').style.display = 'none';
+                document.getElementById('screen-locked-real').style.display = 'block';
+                return;
+            }
 
-            const idList = Array.isArray(CONFIG.selectedTaskIds) && CONFIG.selectedTaskIds.length > 0
-                ? CONFIG.selectedTaskIds
-                : ALL_POOL_TASKS.slice(0, 24).map(t => t.id);
+            if (IS_TEST_MODE) {
+                const tm = CONFIG.testMode || {};
+                CONFIG.maxTimeMinutes = Math.min(45, Math.max(5, parseInt(tm.testMaxTimeMinutes, 10) || 15));
+                CONFIG.gameTitle = tm.testTitle || '🧪 Testlauf: Silvester Escape Game';
+                CONFIG.gameSubtitle = tm.testSubtitle || 'Spoilerfreie Testversion (8 eigene Test-Stationen) zum Prüfen von Schwierigkeitsgrad, Kinder-Stationen, Pause & Foto-Upload!';
+                CONFIG.youngerGuestsNote = '🧪 Test-Hinweis: Ihr testet hier 8 komplett ANDERE Stationen (0 % echte Silvester-Fragen!) inkl. Kinder-Mission, Selfie-Upload, Pause-Funktion & Test-Tresor. Zum Testen könnt ihr auch alleine (1 Name) starten!';
+                CONFIG.treasure = Object.assign({}, CONFIG.treasure, {
+                    vaultCode: String(tm.testVaultCode || '4826').padEnd(4, '0').slice(0, 4),
+                    title: '🧪 Test-Tresor erfolgreich geknackt!',
+                    storyMessage: 'Vielen Dank fürs Testen, «{team}»! Ihr habt alle Funktionen (Fragen, Kinder-Stationen, Pause, Foto-Upload & Tresor) erfolgreich geprüft!'
+                });
+                CONFIG.reward = Object.assign({}, CONFIG.reward, {
+                    badgeText: '🧪 TESTLAUF ERFOLGREICH',
+                    title: '✅ Technik- & Schwierigkeits-Test bestanden!',
+                    description: 'Danke für euren Testlauf! Gebt dem Gastgeber gerne kurzes Feedback:\n• Passt der Schwierigkeitsgrad (auch für Kinder)?\n• Haben Selfie-/Foto-Upload & Pause auf eurem Handy problemlos geklappt?',
+                    redeemCode: 'TEST-OK-2027',
+                    pickupHint: '🔒 Die echten 24 Silvester-Fragen & die echte Mitternachts-Belohnung bleiben bis zur Party geheim!'
+                });
+                ACTIVE_TASKS = (TEST_POOL_TASKS && TEST_POOL_TASKS.length > 0) ? TEST_POOL_TASKS.slice() : [];
+                document.getElementById('test-mode-banner').style.display = 'block';
+                document.getElementById('start-age-badge').textContent = '🧪 SPOILERFREIE TESTVERSION • SILVESTER ESCAPE';
+                const startBtn = document.getElementById('start-game-btn');
+                if (startBtn) startBtn.textContent = `🧪 Testlauf starten (${ACTIVE_TASKS.length} Test-Stationen, ${CONFIG.maxTimeMinutes} Min.)`;
+            } else {
+                CONFIG.maxTimeMinutes = Math.min(45, Math.max(5, parseInt(CONFIG.maxTimeMinutes, 10) || 45));
 
-            ACTIVE_TASKS = idList
-                .map(id => ALL_POOL_TASKS.find(t => t.id === id))
-                .filter(Boolean);
-            if (ACTIVE_TASKS.length === 0) ACTIVE_TASKS = ALL_POOL_TASKS.slice(0, 24);
+                const idList = Array.isArray(CONFIG.selectedTaskIds) && CONFIG.selectedTaskIds.length > 0
+                    ? CONFIG.selectedTaskIds
+                    : ALL_POOL_TASKS.slice(0, 24).map(t => t.id);
 
-            document.getElementById('start-age-badge').textContent = `🎆 SILVESTER 2026 ➔ ${CONFIG.birthdayAge || 2027} • TEAM ESCAPE`;
+                ACTIVE_TASKS = idList
+                    .map(id => ALL_POOL_TASKS.find(t => t.id === id))
+                    .filter(Boolean);
+                if (ACTIVE_TASKS.length === 0) ACTIVE_TASKS = ALL_POOL_TASKS.slice(0, 24);
+                document.getElementById('start-age-badge').textContent = `🎆 SILVESTER 2026 ➔ ${CONFIG.birthdayAge || 2027} • TEAM ESCAPE`;
+            }
+
             document.getElementById('start-title').textContent = applyPersonalization(CONFIG.gameTitle);
             document.getElementById('start-subtitle').textContent = applyPersonalization(CONFIG.gameSubtitle);
             document.getElementById('chip-time').textContent = `⏱️ Max. ${CONFIG.maxTimeMinutes} Min.`;
@@ -1050,7 +1116,8 @@
             if (stampEl) {
                 const ts = parseInt(CONFIG.configUpdatedAt, 10) || 0;
                 const cloudStatus = (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) ? ' • ☁️ Foto-Cloud aktiv' : '';
-                stampEl.textContent = (ts > 1710000000000
+                const modeLbl = IS_TEST_MODE ? '🧪 Testversion • ' : '';
+                stampEl.textContent = modeLbl + (ts > 1710000000000
                     ? 'Stand: ' + new Date(ts).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' })
                     : 'Silvester-Edition 2026/2027') + cloudStatus;
             }
@@ -1115,7 +1182,7 @@
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
             let part = '';
             for (let i = 0; i < 4; i++) part += chars[Math.floor(Math.random() * chars.length)];
-            return `NY27-${part}`;
+            return IS_TEST_MODE ? `TEST-${part}` : `NY27-${part}`;
         }
 
         // ====================================================================
@@ -1125,16 +1192,24 @@
             const errEl = document.getElementById('start-error');
             errEl.style.display = 'none';
 
-            const teamName = document.getElementById('team-name').value.trim();
+            let teamName = document.getElementById('team-name').value.trim();
             const memberInputs = Array.from(document.querySelectorAll('.group-member-input'));
             const players = memberInputs.map(i => i.value.trim()).filter(Boolean);
 
             if (!teamName) {
-                errEl.textContent = 'Bitte gebt eurem Silvester-Team zuerst einen Teamnamen!';
+                errEl.textContent = 'Bitte gebt eurem Team zuerst einen Teamnamen!';
                 errEl.style.display = 'block';
                 return;
             }
-            if (players.length < 2) {
+            if (IS_TEST_MODE) {
+                if (players.length < 1) {
+                    errEl.textContent = 'Bitte tragt mindestens 1 Namen zum Testen ein!';
+                    errEl.style.display = 'block';
+                    return;
+                }
+                if (players.length === 1) players.push('(Solo-Test)');
+                if (!teamName.toUpperCase().startsWith('[TEST]')) teamName = `[TEST] ${teamName}`;
+            } else if (players.length < 2) {
                 errEl.textContent = 'Bitte tragt mindestens 2 Personen (bis max. 5) für euer Team ein!';
                 errEl.style.display = 'block';
                 return;
