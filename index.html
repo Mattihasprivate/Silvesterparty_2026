@@ -1115,11 +1115,19 @@
             const stampEl = document.getElementById('config-version-stamp');
             if (stampEl) {
                 const ts = parseInt(CONFIG.configUpdatedAt, 10) || 0;
-                const cloudStatus = (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) ? ' • ☁️ Foto-Cloud aktiv' : '';
+                const cloudOk = !!supabaseClient;
+                const cloudStatus = cloudOk ? ' • ☁️ Foto-Cloud aktiv ✅' : ' • ⚠️ Foto-Cloud offline (Supabase-Daten fehlen in config.js!)';
                 const modeLbl = IS_TEST_MODE ? '🧪 Testversion • ' : '';
                 stampEl.textContent = modeLbl + (ts > 1710000000000
                     ? 'Stand: ' + new Date(ts).toLocaleString('de-CH', { dateStyle: 'short', timeStyle: 'short' })
                     : 'Silvester-Edition 2026/2027') + cloudStatus;
+                if (IS_TEST_MODE && !cloudOk) {
+                    const tb = document.getElementById('test-mode-banner');
+                    if (tb) {
+                        tb.style.borderColor = '#f43f5e';
+                        tb.innerHTML = '🧪 TESTVERSION • ⚠️ <strong>Foto-Cloud nicht verbunden!</strong> Bitte in <code>editor.html</code> Supabase URL & Key eintragen und via «📋 Code für GitHub kopieren» in die <code>config.js</code> auf GitHub einfügen!';
+                    }
+                }
             }
 
             checkSavedLocalSession();
@@ -1706,6 +1714,7 @@
 
             let finalPhotoUrl = pendingPhotoPreviewUrl;
             let uploadedToCloud = false;
+            let uploadErrorMsg = '';
             const bucket = CONFIG.supabaseBucket || 'silvester-photos';
             const safePath = `${session.sessionCode}/${task.id}_${Date.now()}.jpg`;
 
@@ -1713,7 +1722,7 @@
                 try {
                     const { error: upErr } = await supabaseClient.storage
                         .from(bucket)
-                        .upload(safePath, pendingPhotoBlob, { contentType: 'image/jpeg', upsert: true });
+                        .upload(safePath, pendingPhotoBlob, { contentType: 'image/jpeg', upsert: false });
 
                     if (!upErr) {
                         const { data: pubData } = supabaseClient.storage.from(bucket).getPublicUrl(safePath);
@@ -1722,7 +1731,7 @@
                             uploadedToCloud = true;
                         }
 
-                        await supabaseClient.from('silvester_uploads').insert([{
+                        const { error: dbErr } = await supabaseClient.from('silvester_uploads').insert([{
                             session_code: session.sessionCode,
                             team_name: session.teamName,
                             players: session.players,
@@ -1732,10 +1741,21 @@
                             file_path: safePath,
                             public_url: finalPhotoUrl
                         }]);
+                        if (dbErr) {
+                            console.warn('Supabase silvester_uploads insert error:', dbErr);
+                            uploadErrorMsg = 'Datenbank-Eintrag: ' + dbErr.message;
+                            uploadedToCloud = false;
+                        }
                     } else {
                         console.warn('Supabase Storage Upload Error:', upErr);
+                        uploadErrorMsg = upErr.message || 'Storage-Upload fehlgeschlagen';
                     }
-                } catch (e) { console.warn('Upload Fallback lokal:', e); }
+                } catch (e) {
+                    console.warn('Upload Fallback lokal:', e);
+                    uploadErrorMsg = e.message || 'Netzwerkfehler';
+                }
+            } else {
+                uploadErrorMsg = 'Supabase ist in config.js auf GitHub noch nicht eingetragen';
             }
 
             const pts = parseInt(task.points, 10) || 20;
@@ -1747,7 +1767,7 @@
                 caption: caption,
                 url: finalPhotoUrl
             });
-            session.answersLog.push({ taskId: task.id, correct: true, photoUploaded: true, points: pts });
+            session.answersLog.push({ taskId: task.id, correct: true, photoUploaded: true, cloudOk: uploadedToCloud, points: pts });
             updateHudDigits();
             const newDigits = getUnlockedDigitsCount();
             const digitMsg = buildDigitUnlockNotice(prevDigits, newDigits);
@@ -1757,7 +1777,7 @@
 
             const cloudNotice = uploadedToCloud
                 ? '\n☁️ Live auf eurer Supabase-Silvester-Fotowand gespeichert!'
-                : '';
+                : (IS_TEST_MODE ? `\n⚠️ Foto-Cloud-Hinweis: ${uploadErrorMsg}` : '');
             showTaskFeedback(true, applyPersonalization(task.praise || 'Foto akzeptiert!') + cloudNotice + digitMsg);
             confetti({ particleCount: newDigits > prevDigits ? 65 : 42, spread: 70, origin: { y: 0.75 } });
             finishCurrentTaskInteraction();
