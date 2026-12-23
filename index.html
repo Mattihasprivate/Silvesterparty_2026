@@ -344,6 +344,79 @@
         .type-riddle { background: rgba(251, 191, 36, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35); }
         .type-brainteaser { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
         .type-photo { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .type-movement { background: rgba(251, 146, 60, 0.22); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.45); }
+
+        .current-room-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .room-riddle-box {
+            background: radial-gradient(circle at top left, rgba(251, 191, 36, 0.14), rgba(15, 23, 42, 0.85));
+            border: 1.5px solid rgba(251, 191, 36, 0.48);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin: 12px 0 16px;
+            font-size: 1rem;
+            line-height: 1.62;
+            color: #fef9c3;
+            font-style: italic;
+            white-space: pre-line;
+        }
+
+        .room-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .room-choice-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid rgba(148, 163, 184, 0.3);
+            border-radius: 14px;
+            padding: 13px 10px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .room-choice-btn.ok {
+            background: rgba(16, 185, 129, 0.24) !important;
+            border-color: var(--accent-emerald) !important;
+            color: #ecfdf5 !important;
+        }
+
+        .room-choice-btn.nope {
+            background: rgba(244, 63, 94, 0.14) !important;
+            border-color: rgba(244, 63, 94, 0.45) !important;
+            opacity: 0.55;
+        }
+
+        .movement-timer-card {
+            background: rgba(251, 146, 60, 0.12);
+            border: 1.5px solid rgba(251, 146, 60, 0.42);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
 
         .progress-track {
             width: 100%;
@@ -652,8 +725,9 @@
                 <span class="meta-chip" id="chip-time">⏱️ Max. 45 Min.</span>
                 <span class="meta-chip" id="chip-tasks">🧩 24 Stationen</span>
                 <span class="meta-chip">👥 Teams (2–5 Pers.)</span>
+                <span class="meta-chip" id="chip-rooms">🧭 8 Haus-Orte</span>
+                <span class="meta-chip" id="chip-move">🤸 Bewegung + Foto</span>
                 <span class="meta-chip">🌟 Kinder-Missionen</span>
-                <span class="meta-chip">🤳 Live-Selfies</span>
             </div>
 
             <!-- HINWEIS FÜR FAMILIEN & KINDER -->
@@ -718,6 +792,27 @@
             <div id="config-version-stamp" style="margin-top: 12px; text-align: center; font-size: 0.7rem; color: rgba(148,163,184,0.45);"></div>
         </section>
 
+        <!-- SCREEN 1.5: ORTSWECHSEL-ZWISCHENRÄTSEL RUND UMS HAUS -->
+        <section id="screen-room-switch" class="card" style="display: none;">
+            <div class="task-header-meta">
+                <span id="room-switch-badge" class="type-badge type-riddle">🧭 Ortswechsel 1 / 8</span>
+                <span id="room-switch-progress" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">Nächster Spielort</span>
+            </div>
+            <h2 id="room-switch-heading" style="margin-bottom: 6px;">🔍 Wohin geht es jetzt im/ums Haus?</h2>
+            <div id="room-switch-riddle" class="room-riddle-box"></div>
+            <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">
+                Löst kurz das Zwischenrätsel im Team und tippt auf den gesuchten Spielort (kein Punktabzug!):
+            </div>
+            <div id="room-switch-options" class="room-choice-grid"></div>
+            <div id="room-switch-feedback" class="feedback-banner"></div>
+            <button type="button" id="room-arrived-btn" class="btn-primary" style="display: none; margin-top: 16px;" onclick="confirmRoomArrival()">
+                📍 Wir sind angekommen – Weiter!
+            </button>
+            <div style="margin-top: 16px; padding-top: 11px; border-top: 1px solid rgba(148,163,184,0.14); font-size: 0.77rem; color: var(--text-muted); text-align: center;">
+                ⏸️ Unterwegs kurz anstossen oder snacken? Tippt oben jederzeit auf <strong>Pause</strong>!
+            </div>
+        </section>
+
         <!-- SCREEN 2: AUFGABEN-ANSICHT (OHNE LÖSUNGSTIPPS!) -->
         <section id="screen-task" class="card" style="display: none;">
             <div class="task-header-meta">
@@ -731,6 +826,9 @@
             <div class="progress-track">
                 <div id="task-progress-fill" class="progress-fill"></div>
             </div>
+
+            <!-- AKTUELLER SPIELORT IM/UMS HAUS -->
+            <div id="task-current-room-pill" class="current-room-pill" style="display: none;"></div>
 
             <!-- SPEZIELLES BANNER BEI KINDER-SOLO-STATIONEN -->
             <div id="kids-mission-banner" class="kids-mission-banner">
@@ -887,6 +985,8 @@
         let supabaseClient = null;
 
         let timerInterval = null;
+        let movementTimerInterval = null;
+        let movementTimerRemaining = 0;
         let currentWrongTries = 0;
         let pendingPhotoBlob = null;
         let pendingPhotoPreviewUrl = '';
@@ -905,7 +1005,8 @@
             status: 'idle',
             unlockedTreasure: false,
             answersLog: [],
-            photoUrls: []
+            photoUrls: [],
+            completedRoomIndices: []
         };
 
         function applyPersonalization(text) {
@@ -1108,6 +1209,26 @@
             document.getElementById('start-subtitle').textContent = applyPersonalization(CONFIG.gameSubtitle);
             document.getElementById('chip-time').textContent = `⏱️ Max. ${CONFIG.maxTimeMinutes} Min.`;
             document.getElementById('chip-tasks').textContent = `🧩 ${ACTIVE_TASKS.length} Stationen`;
+            const activeRoomsInit = getActiveRoomSwitches();
+            const chipRooms = document.getElementById('chip-rooms');
+            if (chipRooms) {
+                if (!IS_TEST_MODE && activeRoomsInit.length > 0) {
+                    chipRooms.style.display = 'inline-flex';
+                    chipRooms.textContent = `🧭 ${activeRoomsInit.length} Haus-Orte`;
+                } else {
+                    chipRooms.style.display = 'none';
+                }
+            }
+            const activeMoveCount = ACTIVE_TASKS.filter(t => t.type === 'movement').length;
+            const chipMove = document.getElementById('chip-move');
+            if (chipMove) {
+                if (!IS_TEST_MODE && activeMoveCount > 0) {
+                    chipMove.style.display = 'inline-flex';
+                    chipMove.textContent = `🤸 ${activeMoveCount} Bewegung + Foto`;
+                } else {
+                    chipMove.style.display = 'none';
+                }
+            }
             document.getElementById('younger-guests-banner').textContent = applyPersonalization(
                 CONFIG.youngerGuestsNote || '🌟 Hinweis für Kinder & Familien: Kinder-Missionen schaffen die Kinder ganz ohne Hilfe!'
             );
@@ -1243,7 +1364,8 @@
                 status: 'playing',
                 unlockedTreasure: false,
                 answersLog: [],
-                photoUrls: []
+                photoUrls: [],
+                completedRoomIndices: []
             };
 
             persistSessionLocally();
@@ -1324,10 +1446,214 @@
                 status: 'playing',
                 unlockedTreasure: !!data.unlocked_treasure,
                 answersLog: data.answers_log || [],
-                photoUrls: data.photo_urls || []
+                photoUrls: data.photo_urls || [],
+                completedRoomIndices: []
             };
+            // Bereits passierte Ortswechsel bei Code-Fortsetzung auf zweitem Handy überspringen
+            const resumedRooms = getDeterministicTeamRooms(session.sessionCode);
+            for (let r = 0; r < resumedRooms.length; r++) {
+                const trig = Math.floor((r * ACTIVE_TASKS.length) / resumedRooms.length);
+                if (trig <= session.currentIndex) session.completedRoomIndices.push(trig);
+            }
             persistSessionLocally();
             enterGameplayView();
+        }
+
+        // ====================================================================
+        // ORTSWECHSEL-ZWISCHENRÄTSEL RUND UMS HAUS (ANTI-STAU PRO TEAM!)
+        // ====================================================================
+        function getActiveRoomSwitches() {
+            if (IS_TEST_MODE) return [];
+            const rs = CONFIG.roomSwitches;
+            if (!rs || rs.enabled === false || !Array.isArray(rs.rooms)) return [];
+            return rs.rooms.filter(r => r && r.enabled !== false && String(r.name || '').trim() && String(r.riddle || '').trim());
+        }
+
+        function getDeterministicTeamRooms(sessionCode) {
+            const rooms = getActiveRoomSwitches();
+            if (rooms.length <= 1 || !CONFIG.roomSwitches || CONFIG.roomSwitches.randomizeOrderPerTeam === false) {
+                return rooms.slice();
+            }
+            // Deterministisches Mischen pro Teamcode (kein Stau bei 25 Gästen + exakt gleich bei Fortsetzung!)
+            let seed = 2166136261;
+            const codeStr = String(sessionCode || 'NY27');
+            for (let i = 0; i < codeStr.length; i++) {
+                seed ^= codeStr.charCodeAt(i);
+                seed = Math.imul(seed, 16777619) >>> 0;
+            }
+            const arr = rooms.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+                const j = seed % (i + 1);
+                const tmp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = tmp;
+            }
+            return arr;
+        }
+
+        function getRoomSwitchForTaskIndex(taskIdx) {
+            const teamRooms = getDeterministicTeamRooms(session.sessionCode);
+            if (teamRooms.length === 0 || ACTIVE_TASKS.length === 0) return null;
+            for (let r = 0; r < teamRooms.length; r++) {
+                const trig = Math.floor((r * ACTIVE_TASKS.length) / teamRooms.length);
+                if (trig === taskIdx) {
+                    return { roomNumber: r + 1, totalRooms: teamRooms.length, room: teamRooms[r], triggerIndex: trig };
+                }
+            }
+            return null;
+        }
+
+        function getCurrentRoomForTaskIndex(taskIdx) {
+            const teamRooms = getDeterministicTeamRooms(session.sessionCode);
+            if (teamRooms.length === 0 || ACTIVE_TASKS.length === 0) return null;
+            let activeRoom = null;
+            for (let r = 0; r < teamRooms.length; r++) {
+                const trig = Math.floor((r * ACTIVE_TASKS.length) / teamRooms.length);
+                if (trig <= taskIdx) activeRoom = teamRooms[r];
+            }
+            return activeRoom;
+        }
+
+        function showStepForCurrentIndex() {
+            clearMovementTimer();
+            if (session.status === 'vault' || session.currentIndex >= ACTIVE_TASKS.length) {
+                document.getElementById('screen-room-switch').style.display = 'none';
+                document.getElementById('screen-task').style.display = 'none';
+                showVaultLockScreen();
+                return;
+            }
+
+            if (!Array.isArray(session.completedRoomIndices)) session.completedRoomIndices = [];
+            const sw = getRoomSwitchForTaskIndex(session.currentIndex);
+            if (sw && !session.completedRoomIndices.includes(session.currentIndex)) {
+                document.getElementById('screen-task').style.display = 'none';
+                document.getElementById('screen-room-switch').style.display = 'block';
+                renderRoomSwitchScreen(sw);
+            } else {
+                document.getElementById('screen-room-switch').style.display = 'none';
+                document.getElementById('screen-task').style.display = 'block';
+                renderCurrentTask();
+            }
+        }
+
+        function renderRoomSwitchScreen(sw) {
+            const room = sw.room;
+            document.getElementById('room-switch-badge').textContent = `🧭 Ortswechsel ${sw.roomNumber} / ${sw.totalRooms}`;
+            document.getElementById('room-switch-progress').textContent = `Vor Station ${session.currentIndex + 1} / ${ACTIVE_TASKS.length}`;
+            document.getElementById('room-switch-heading').textContent = sw.roomNumber === 1
+                ? '🔍 Start-Ortswechsel: Wohin zieht euer Team zuerst?'
+                : '🔍 Nächster Ortswechsel: Wohin geht es jetzt?';
+            document.getElementById('room-switch-riddle').textContent = `«${applyPersonalization(room.riddle)}»`;
+
+            const fb = document.getElementById('room-switch-feedback');
+            fb.style.display = 'none';
+            const arrivedBtn = document.getElementById('room-arrived-btn');
+            arrivedBtn.style.display = 'none';
+
+            // 1 richtiger Ort + bis zu 3 zufällige andere Haus-Orte mischen
+            const allRooms = getActiveRoomSwitches();
+            const distractors = allRooms.filter(r => r.id !== room.id && r.name !== room.name);
+            for (let i = distractors.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [distractors[i], distractors[j]] = [distractors[j], distractors[i]];
+            }
+            const choices = [room].concat(distractors.slice(0, 3));
+            for (let i = choices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [choices[i], choices[j]] = [choices[j], choices[i]];
+            }
+
+            const grid = document.getElementById('room-switch-options');
+            grid.innerHTML = '';
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'room-choice-btn';
+                btn.innerHTML = `<span style="font-size:1.35rem;">${escapeHtml(choice.icon || '📍')}</span><span>${escapeHtml(choice.name)}</span>`;
+                btn.onclick = () => selectRoomSwitchAnswer(choice, room, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectRoomSwitchAnswer(chosenRoom, targetRoom, clickedBtn) {
+            const fb = document.getElementById('room-switch-feedback');
+            const isCorrect = chosenRoom.id === targetRoom.id || chosenRoom.name === targetRoom.name;
+
+            if (isCorrect) {
+                document.querySelectorAll('#room-switch-options .room-choice-btn').forEach(b => { b.disabled = true; });
+                clickedBtn.classList.add('ok');
+                fb.className = 'feedback-banner ok';
+                fb.style.whiteSpace = 'pre-line';
+                const note = targetRoom.arrivalNote ? `\n${targetRoom.arrivalNote}` : '\nGeht jetzt alle zusammen dorthin!';
+                fb.textContent = `✅ Volltreffer! Euer Spielort ist: ${targetRoom.icon || '📍'} ${targetRoom.name}${note}`;
+                fb.style.display = 'block';
+
+                const arrivedBtn = document.getElementById('room-arrived-btn');
+                arrivedBtn.textContent = `📍 Wir sind angekommen (${targetRoom.name}) ➔ Station ${session.currentIndex + 1}`;
+                arrivedBtn.style.display = 'inline-flex';
+                confetti({ particleCount: 28, spread: 60, origin: { y: 0.78 } });
+            } else {
+                clickedBtn.classList.add('nope');
+                clickedBtn.disabled = true;
+                fb.className = 'feedback-banner err';
+                fb.textContent = 'Knapp daneben! Lest das kleine Zwischenrätsel nochmal kurz gemeinsam – kein Punktabzug, tippt einfach weiter!';
+                fb.style.display = 'block';
+            }
+        }
+
+        function confirmRoomArrival() {
+            if (!Array.isArray(session.completedRoomIndices)) session.completedRoomIndices = [];
+            if (!session.completedRoomIndices.includes(session.currentIndex)) {
+                session.completedRoomIndices.push(session.currentIndex);
+            }
+            persistSessionLocally();
+            document.getElementById('screen-room-switch').style.display = 'none';
+            document.getElementById('screen-task').style.display = 'block';
+            renderCurrentTask();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function clearMovementTimer() {
+            if (movementTimerInterval) {
+                clearInterval(movementTimerInterval);
+                movementTimerInterval = null;
+            }
+        }
+
+        function toggleMovementCountdown(totalSeconds) {
+            const disp = document.getElementById('movement-timer-display');
+            const btn = document.getElementById('movement-timer-btn');
+            if (!disp || !btn) return;
+
+            if (movementTimerInterval) {
+                clearMovementTimer();
+                movementTimerRemaining = totalSeconds;
+                disp.textContent = `${totalSeconds}s`;
+                disp.style.color = '#fef08a';
+                btn.textContent = `▶️ ${totalSeconds}-Sek.-Countdown starten`;
+                return;
+            }
+
+            movementTimerRemaining = totalSeconds;
+            disp.textContent = `${movementTimerRemaining}s`;
+            disp.style.color = '#6ee7b7';
+            btn.textContent = '⏹️ Countdown zurücksetzen';
+
+            movementTimerInterval = setInterval(() => {
+                if (session.isPaused) return;
+                movementTimerRemaining--;
+                if (movementTimerRemaining <= 0) {
+                    clearMovementTimer();
+                    disp.textContent = '🎉 0s!';
+                    disp.style.color = '#fbbf24';
+                    btn.textContent = `🔁 Nochmals ${totalSeconds} Sek. starten`;
+                    confetti({ particleCount: 26, spread: 55, origin: { y: 0.65 } });
+                } else {
+                    disp.textContent = `${movementTimerRemaining}s`;
+                    if (movementTimerRemaining <= 3) disp.style.color = '#fda4af';
+                }
+            }, 1000);
         }
 
         function enterGameplayView() {
@@ -1338,13 +1664,7 @@
             updateHudDigits();
             updateTimerUI();
             startCountdownTimer();
-
-            if (session.status === 'vault' || session.currentIndex >= ACTIVE_TASKS.length) {
-                showVaultLockScreen();
-            } else {
-                document.getElementById('screen-task').style.display = 'block';
-                renderCurrentTask();
-            }
+            showStepForCurrentIndex();
         }
 
         function startCountdownTimer() {
@@ -1457,16 +1777,32 @@
             currentWrongTries = 0;
             pendingPhotoBlob = null;
             pendingPhotoPreviewUrl = '';
+            clearMovementTimer();
 
             document.getElementById('feedback-banner').style.display = 'none';
             document.getElementById('next-task-btn').style.display = 'none';
             document.getElementById('kids-mission-banner').style.display = task.kidsSolo ? 'block' : 'none';
+
+            const curRoom = getCurrentRoomForTaskIndex(session.currentIndex);
+            const roomPill = document.getElementById('task-current-room-pill');
+            if (roomPill) {
+                if (curRoom) {
+                    roomPill.textContent = `📍 Spielort: ${curRoom.icon || '📍'} ${curRoom.name}`;
+                    roomPill.style.display = 'inline-flex';
+                } else {
+                    roomPill.style.display = 'none';
+                }
+            }
 
             const badge = document.getElementById('task-type-badge');
             badge.className = 'type-badge';
             if (task.type === 'quiz') { badge.classList.add('type-quiz'); badge.textContent = task.kidsSolo ? '🌟 Kinder-Quiz' : '🎯 Quizfrage'; }
             else if (task.type === 'riddle') { badge.classList.add('type-riddle'); badge.textContent = task.kidsSolo ? '🌟 Kinder-Code' : '🔐 Code-Rätsel'; }
             else if (task.type === 'brainteaser') { badge.classList.add('type-brainteaser'); badge.textContent = task.kidsSolo ? '🌟 Kinder-Rätsel' : '🧠 Denksport'; }
+            else if (task.type === 'movement') {
+                badge.classList.add('type-movement');
+                badge.textContent = task.kidsSolo ? '🌟 Kinder-Bewegung + Foto' : '🤸 Bewegung & Beweisfoto';
+            }
             else if (task.type === 'photo') {
                 badge.classList.add('type-photo');
                 badge.textContent = task.cameraMode === 'user' ? '🤳 Selfie-Mission' : '📸 Team-Foto-Mission';
@@ -1519,17 +1855,40 @@
                 `;
                 const inputEl = document.getElementById('riddle-answer-input');
                 inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitTextAnswer(); });
-            } else if (task.type === 'photo') {
+            } else if (task.type === 'photo' || task.type === 'movement') {
+                const isMovement = task.type === 'movement';
                 const isSelfie = task.cameraMode === 'user';
                 const captureAttr = isSelfie ? 'user' : 'environment';
                 const primaryIcon = isSelfie ? '🤳' : '📸';
-                const primaryLabel = isSelfie ? 'Selfie-Kamera öffnen' : 'Kamera öffnen';
+                const primaryLabel = isMovement
+                    ? (isSelfie ? 'Beweis-Selfie aufnehmen' : 'Beweisfoto aufnehmen')
+                    : (isSelfie ? 'Selfie-Kamera öffnen' : 'Kamera öffnen');
+                const timerSec = Math.max(5, Math.min(60, parseInt(task.timerSeconds, 10) || 15));
+                const movementTimerHtml = isMovement ? `
+                    <div class="movement-timer-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <div>
+                                <div style="font-size:0.74rem; font-weight:800; color:#fdba74; text-transform:uppercase; letter-spacing:0.6px;">
+                                    🤸 ${escapeHtml(task.movementFocus || 'Gleichgewicht & Koordination')} • Ohne Hilfsmittel
+                                </div>
+                                <div style="font-size:0.82rem; color:#cbd5e1;">Optionaler Balance-Countdown (${timerSec} Sek.) – danach Beweisfoto knipsen!</div>
+                            </div>
+                            <div id="movement-timer-display" style="font-family:'Space Grotesk',monospace; font-size:1.45rem; font-weight:700; color:#fef08a; min-width:60px; text-align:right;">
+                                ${timerSec}s
+                            </div>
+                        </div>
+                        <button type="button" id="movement-timer-btn" class="btn-secondary" style="margin-top:10px; padding:10px; border-color:rgba(251,146,60,0.55); color:#fed7aa; font-weight:700;" onclick="toggleMovementCountdown(${timerSec})">
+                            ▶️ ${timerSec}-Sek.-Countdown starten
+                        </button>
+                    </div>
+                ` : '';
 
                 area.innerHTML = `
+                    ${movementTimerHtml}
                     <div class="photo-upload-zone">
                         <div style="font-size: 2.1rem;">${primaryIcon}</div>
                         <div style="font-size: 0.88rem; color: #e2e8f0; margin-top: 4px;">
-                            ${escapeHtml(applyPersonalization(task.photoPrompt || 'Nehmt euer Team-Selfie oder Foto direkt mit dem Handy auf!'))}
+                            ${escapeHtml(applyPersonalization(task.photoPrompt || (isMovement ? 'Bestätigt eure Bewegungsaufgabe mit einem Team-Beweisfoto!' : 'Nehmt euer Team-Selfie oder Foto direkt mit dem Handy auf!')))}
                         </div>
                         <div class="camera-actions">
                             <label class="camera-label-btn">
@@ -1547,12 +1906,12 @@
                     </div>
                     <div class="input-group">
                         <label class="input-label" for="photo-caption-input">
-                            ${task.requireCaption ? 'Eure Bildunterschrift / Silvester-Gruss für die Fotowand *' : 'Kurzer Kommentar zum Foto (optional)'}
+                            ${task.requireCaption ? 'Eure Bildunterschrift / Silvester-Gruss für die Fotowand *' : 'Kurzer Kommentar zum Beweisfoto (optional)'}
                         </label>
-                        <input type="text" id="photo-caption-input" class="text-input" placeholder="z.B. Prost auf 2027 von Team ..." maxlength="140">
+                        <input type="text" id="photo-caption-input" class="text-input" placeholder="${escapeHtml(isMovement ? (task.defaultCaption || 'z.B. Ohne Wackeln geschafft!') : 'z.B. Prost auf 2027 von Team ...')}" maxlength="140">
                     </div>
                     <button type="button" id="photo-upload-submit-btn" class="btn-primary" onclick="submitPhotoTask()" disabled>
-                        ☁️ Foto auf die Silvester-Fotowand hochladen & weiter
+                        ${isMovement ? '☁️ Beweisfoto hochladen & Station abschliessen' : '☁️ Foto auf die Silvester-Fotowand hochladen & weiter'}
                     </button>
                 `;
             }
@@ -1699,14 +2058,16 @@
         async function submitPhotoTask() {
             const task = ACTIVE_TASKS[session.currentIndex];
             const captionInput = document.getElementById('photo-caption-input');
-            const caption = captionInput ? captionInput.value.trim() : '';
+            const rawCaption = captionInput ? captionInput.value.trim() : '';
 
             if (!pendingPhotoBlob) return;
-            if (task.requireCaption && !caption) {
+            if (task.requireCaption && !rawCaption) {
                 showTaskFeedback(false, 'Bitte tippt noch eine kurze Bildunterschrift oder euren Silvester-Gruss für die Fotowand ein!');
                 captionInput.focus();
                 return;
             }
+            const caption = rawCaption || task.defaultCaption || (task.type === 'movement' ? `🤸 ${applyPersonalization(task.title)} geschafft!` : '📸 Silvester-Foto');
+            clearMovementTimer();
 
             const submitBtn = document.getElementById('photo-upload-submit-btn');
             submitBtn.disabled = true;
@@ -1795,6 +2156,8 @@
             const nextBtn = document.getElementById('next-task-btn');
             if (session.currentIndex >= ACTIVE_TASKS.length - 1) {
                 nextBtn.textContent = '🔐 Weiter zur Zeitkapsel 2027!';
+            } else if (getRoomSwitchForTaskIndex(session.currentIndex + 1)) {
+                nextBtn.textContent = '🧭 Weiter zum nächsten Ortswechsel ➔';
             } else {
                 nextBtn.textContent = 'Weiter zur nächsten Station ➔';
             }
@@ -1804,16 +2167,11 @@
         }
 
         function advanceToNextTask() {
+            clearMovementTimer();
             session.currentIndex++;
             persistSessionLocally();
-
-            if (session.currentIndex < ACTIVE_TASKS.length) {
-                renderCurrentTask();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                showVaultLockScreen();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            showStepForCurrentIndex();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ====================================================================
@@ -1823,6 +2181,7 @@
             const unlockedDigits = getUnlockedDigitsCount();
             const passed = unlockedDigits >= 4;
 
+            document.getElementById('screen-room-switch').style.display = 'none';
             document.getElementById('screen-task').style.display = 'none';
 
             if (!passed) {
@@ -1881,12 +2240,14 @@
 
         async function finalizeGame(treasureUnlocked, isTimeout) {
             if (timerInterval) clearInterval(timerInterval);
+            clearMovementTimer();
             session.status = isTimeout ? 'timeout' : 'completed';
             session.unlockedTreasure = treasureUnlocked;
             session.isPaused = false;
 
             localStorage.removeItem(LOCAL_SESSION_KEY);
             document.getElementById('game-hud').style.display = 'none';
+            document.getElementById('screen-room-switch').style.display = 'none';
             document.getElementById('screen-task').style.display = 'none';
             document.getElementById('screen-vault-lock').style.display = 'none';
             document.getElementById('screen-result').style.display = 'block';
