@@ -981,6 +981,7 @@
         let CONFIG = JSON.parse(JSON.stringify(window.ESCAPE_DEFAULT_CONFIG || {}));
         let ALL_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TASK_POOL || []));
         let TEST_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TEST_TASKS || []));
+        let TEST_ROOM_SWITCHES = JSON.parse(JSON.stringify(window.ESCAPE_TEST_ROOM_SWITCHES || []));
         let ACTIVE_TASKS = [];
         let supabaseClient = null;
 
@@ -1054,6 +1055,7 @@
             CONFIG = JSON.parse(JSON.stringify(window.ESCAPE_DEFAULT_CONFIG || {}));
             ALL_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TASK_POOL || []));
             TEST_POOL_TASKS = JSON.parse(JSON.stringify(window.ESCAPE_TEST_TASKS || []));
+            TEST_ROOM_SWITCHES = JSON.parse(JSON.stringify(window.ESCAPE_TEST_ROOM_SWITCHES || []));
 
             const currentFileHash = computeConfigHash(window.ESCAPE_DEFAULT_CONFIG);
             const urlParams = new URLSearchParams(window.location.search);
@@ -1172,20 +1174,25 @@
                 const tm = CONFIG.testMode || {};
                 CONFIG.maxTimeMinutes = Math.min(45, Math.max(5, parseInt(tm.testMaxTimeMinutes, 10) || 15));
                 CONFIG.gameTitle = tm.testTitle || '🧪 Testlauf: Silvester Escape Game';
-                CONFIG.gameSubtitle = tm.testSubtitle || 'Spoilerfreie Testversion (8 eigene Test-Stationen) zum Prüfen von Schwierigkeitsgrad, Kinder-Stationen, Pause & Foto-Upload!';
-                CONFIG.youngerGuestsNote = '🧪 Test-Hinweis: Ihr testet hier 8 komplett ANDERE Stationen (0 % echte Silvester-Fragen!) inkl. Kinder-Mission, Selfie-Upload, Pause-Funktion & Test-Tresor. Zum Testen könnt ihr auch alleine (1 Name) starten!';
+                CONFIG.gameSubtitle = tm.testSubtitle || 'Spoilerfreie Testversion (10 eigene Test-Stationen inkl. 2 Ortswechsel & 2 Bewegungs-Beweisfotos) zum Prüfen von Schwierigkeitsgrad, Kinder-Stationen, Pause & Foto-Upload!';
+                CONFIG.youngerGuestsNote = '🧪 Test-Hinweis: Ihr testet hier 10 komplett ANDERE Stationen (0 % echte Silvester-Fragen!) inkl. 2 Ortswechsel-Rätsel, 2 Bewegungs-Beweisfotos, Kinder-Missionen, Pause-Funktion & Test-Tresor. Zum Testen könnt ihr auch alleine (1 Name) starten!';
                 CONFIG.treasure = Object.assign({}, CONFIG.treasure, {
                     vaultCode: String(tm.testVaultCode || '4826').padEnd(4, '0').slice(0, 4),
                     title: '🧪 Test-Tresor erfolgreich geknackt!',
-                    storyMessage: 'Vielen Dank fürs Testen, «{team}»! Ihr habt alle Funktionen (Fragen, Kinder-Stationen, Pause, Foto-Upload & Tresor) erfolgreich geprüft!'
+                    storyMessage: 'Vielen Dank fürs Testen, «{team}»! Ihr habt alle Funktionen (Fragen, 2 Ortswechsel, 2 Bewegungs-Beweisfotos, Kinder-Stationen, Pause, Foto-Upload & Tresor) erfolgreich geprüft!'
                 });
                 CONFIG.reward = Object.assign({}, CONFIG.reward, {
                     badgeText: '🧪 TESTLAUF ERFOLGREICH',
                     title: '✅ Technik- & Schwierigkeits-Test bestanden!',
-                    description: 'Danke für euren Testlauf! Gebt dem Gastgeber gerne kurzes Feedback:\n• Passt der Schwierigkeitsgrad (auch für Kinder)?\n• Haben Selfie-/Foto-Upload & Pause auf eurem Handy problemlos geklappt?',
+                    description: 'Danke für euren Testlauf! Gebt dem Gastgeber gerne kurzes Feedback:\n• Passt der Schwierigkeitsgrad (auch für Kinder)?\n• Haben Ortswechsel, Bewegungs-Beweisfotos, Selfie-Upload & Pause auf eurem Handy problemlos geklappt?',
                     redeemCode: 'TEST-OK-2027',
-                    pickupHint: '🔒 Die echten 24 Silvester-Fragen & die echte Mitternachts-Belohnung bleiben bis zur Party geheim!'
+                    pickupHint: '🔒 Die echten 24 Silvester-Fragen, 8 Haus-Ortswechsel & die echte Mitternachts-Belohnung bleiben bis zur Party geheim!'
                 });
+                // Falls aus einer älteren Cloud-Config noch nur 8 Test-Tasks geladen wurden, automatisch mit den 10 aktuellen (inkl. 2 Bewegung) auffüllen
+                const defaultTestTasks = window.ESCAPE_TEST_TASKS || [];
+                if (defaultTestTasks.length > TEST_POOL_TASKS.length) {
+                    TEST_POOL_TASKS = JSON.parse(JSON.stringify(defaultTestTasks));
+                }
                 ACTIVE_TASKS = (TEST_POOL_TASKS && TEST_POOL_TASKS.length > 0) ? TEST_POOL_TASKS.slice() : [];
                 document.getElementById('test-mode-banner').style.display = 'block';
                 document.getElementById('start-age-badge').textContent = '🧪 SPOILERFREIE TESTVERSION • SILVESTER ESCAPE';
@@ -1212,9 +1219,11 @@
             const activeRoomsInit = getActiveRoomSwitches();
             const chipRooms = document.getElementById('chip-rooms');
             if (chipRooms) {
-                if (!IS_TEST_MODE && activeRoomsInit.length > 0) {
+                if (activeRoomsInit.length > 0) {
                     chipRooms.style.display = 'inline-flex';
-                    chipRooms.textContent = `🧭 ${activeRoomsInit.length} Haus-Orte`;
+                    chipRooms.textContent = IS_TEST_MODE
+                        ? `🧭 ${activeRoomsInit.length} Test-Ortswechsel`
+                        : `🧭 ${activeRoomsInit.length} Haus-Orte`;
                 } else {
                     chipRooms.style.display = 'none';
                 }
@@ -1222,7 +1231,7 @@
             const activeMoveCount = ACTIVE_TASKS.filter(t => t.type === 'movement').length;
             const chipMove = document.getElementById('chip-move');
             if (chipMove) {
-                if (!IS_TEST_MODE && activeMoveCount > 0) {
+                if (activeMoveCount > 0) {
                     chipMove.style.display = 'inline-flex';
                     chipMove.textContent = `🤸 ${activeMoveCount} Bewegung + Foto`;
                 } else {
@@ -1463,15 +1472,24 @@
         // ORTSWECHSEL-ZWISCHENRÄTSEL RUND UMS HAUS (ANTI-STAU PRO TEAM!)
         // ====================================================================
         function getActiveRoomSwitches() {
-            if (IS_TEST_MODE) return [];
+            if (IS_TEST_MODE) {
+                return (TEST_ROOM_SWITCHES || []).filter(r => r && r.enabled !== false && String(r.name || '').trim() && String(r.riddle || '').trim());
+            }
             const rs = CONFIG.roomSwitches;
             if (!rs || rs.enabled === false || !Array.isArray(rs.rooms)) return [];
             return rs.rooms.filter(r => r && r.enabled !== false && String(r.name || '').trim() && String(r.riddle || '').trim());
         }
 
+        function getAllRoomChoiceCandidates() {
+            if (IS_TEST_MODE) {
+                return (TEST_ROOM_SWITCHES || []).filter(r => r && String(r.name || '').trim());
+            }
+            return getActiveRoomSwitches();
+        }
+
         function getDeterministicTeamRooms(sessionCode) {
             const rooms = getActiveRoomSwitches();
-            if (rooms.length <= 1 || !CONFIG.roomSwitches || CONFIG.roomSwitches.randomizeOrderPerTeam === false) {
+            if (IS_TEST_MODE || rooms.length <= 1 || !CONFIG.roomSwitches || CONFIG.roomSwitches.randomizeOrderPerTeam === false) {
                 return rooms.slice();
             }
             // Deterministisches Mischen pro Teamcode (kein Stau bei 25 Gästen + exakt gleich bei Fortsetzung!)
@@ -1551,8 +1569,8 @@
             const arrivedBtn = document.getElementById('room-arrived-btn');
             arrivedBtn.style.display = 'none';
 
-            // 1 richtiger Ort + bis zu 3 zufällige andere Haus-Orte mischen
-            const allRooms = getActiveRoomSwitches();
+            // 1 richtiger Ort + bis zu 3 zufällige andere Orte mischen
+            const allRooms = getAllRoomChoiceCandidates();
             const distractors = allRooms.filter(r => r.id !== room.id && r.name !== room.name);
             for (let i = distractors.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
