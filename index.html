@@ -1188,9 +1188,9 @@
                     redeemCode: 'TEST-OK-2027',
                     pickupHint: '🔒 Die echten 24 Silvester-Fragen, 8 Haus-Ortswechsel & die echte Mitternachts-Belohnung bleiben bis zur Party geheim!'
                 });
-                // Falls aus einer älteren Cloud-Config noch nur 8 Test-Tasks geladen wurden, automatisch mit den 10 aktuellen (inkl. 2 Bewegung) auffüllen
+                // Falls aus einer älteren Cloud-Config noch nur 8 Test-Tasks (ohne Bewegung) geladen wurden, automatisch mit den 10 aktuellen auffüllen
                 const defaultTestTasks = window.ESCAPE_TEST_TASKS || [];
-                if (defaultTestTasks.length > TEST_POOL_TASKS.length) {
+                if (defaultTestTasks.length > TEST_POOL_TASKS.length || !TEST_POOL_TASKS.some(t => t && t.type === 'movement')) {
                     TEST_POOL_TASKS = JSON.parse(JSON.stringify(defaultTestTasks));
                 }
                 ACTIVE_TASKS = (TEST_POOL_TASKS && TEST_POOL_TASKS.length > 0) ? TEST_POOL_TASKS.slice() : [];
@@ -1200,6 +1200,14 @@
                 if (startBtn) startBtn.textContent = `🧪 Testlauf starten (${ACTIVE_TASKS.length} Test-Stationen, ${CONFIG.maxTimeMinutes} Min.)`;
             } else {
                 CONFIG.maxTimeMinutes = Math.min(45, Math.max(5, parseInt(CONFIG.maxTimeMinutes, 10) || 45));
+
+                // Falls eine ältere Cloud-Config noch ohne die 7 neuen Bewegungsaufgaben gespeichert war, fehlende Aufgaben ergänzen
+                if (!ALL_POOL_TASKS.some(t => t && t.type === 'movement') && Array.isArray(window.ESCAPE_TASK_POOL)) {
+                    const existingIds = new Set(ALL_POOL_TASKS.map(t => t.id));
+                    window.ESCAPE_TASK_POOL.forEach(dt => {
+                        if (!existingIds.has(dt.id)) ALL_POOL_TASKS.push(JSON.parse(JSON.stringify(dt)));
+                    });
+                }
 
                 const idList = Array.isArray(CONFIG.selectedTaskIds) && CONFIG.selectedTaskIds.length > 0
                     ? CONFIG.selectedTaskIds
