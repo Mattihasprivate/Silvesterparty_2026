@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>📸 Silvester-Fotowand – Partyfotos hochladen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="config.js"></script>
+    <style>
+        :root {
+            --bg-dark: #090d1c;
+            --bg-card: rgba(23, 32, 58, 0.92);
+            --border-subtle: rgba(251, 191, 36, 0.28);
+            --accent-gold: #fbbf24;
+            --accent-cyan: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top center, #251a4e 0%, #0d1329 52%, var(--bg-dark) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+            padding: 18px 14px 48px;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 24px 20px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+        }
+
+        .kicker {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #fef08a;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.7rem;
+            line-height: 1.18;
+            background: linear-gradient(135deg, #fef08a, #fbbf24, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+
+        .upload-zone {
+            border: 2px dashed rgba(251, 191, 36, 0.5);
+            background: rgba(15, 23, 42, 0.65);
+            border-radius: 18px;
+            padding: 18px 14px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .camera-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .camera-label-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 15px 10px;
+            border-radius: 14px;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            color: var(--text-main);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .camera-label-btn.alt {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.42);
+        }
+
+        .preview-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .preview-tile {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--accent-emerald);
+            background: #090d1c;
+        }
+
+        .preview-tile img {
+            width: 100%;
+            height: 115px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .preview-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(15, 23, 42, 0.86);
+            color: #fda4af;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin-bottom: 13px;
+            text-align: left;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+
+        .text-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid rgba(148, 163, 184, 0.35);
+            border-radius: 13px;
+            padding: 12px 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.96rem;
+            outline: none;
+        }
+
+        .text-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+        }
+
+        .btn-primary {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 15px 18px;
+            background: linear-gradient(135deg, #fbbf24, #38bdf8);
+            color: #090d1c;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(251, 191, 36, 0.25);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .status-banner {
+            display: none;
+            margin-top: 14px;
+            padding: 13px 15px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: pre-line;
+        }
+
+        .status-banner.ok {
+            background: rgba(16, 185, 129, 0.18);
+            border-left: 4px solid var(--accent-emerald);
+            color: #a7f3d0;
+        }
+
+        .status-banner.err {
+            background: rgba(244, 63, 94, 0.18);
+            border-left: 4px solid var(--accent-rose);
+            color: #fecdd3;
+        }
+
+        .recent-uploads {
+            display: none;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .recent-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .recent-grid img {
+            width: 100%;
+            height: 92px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        .cloud-footer {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <main class="card">
+            <div style="text-align: center;">
+                <span class="kicker">🎆 Silvesterparty 2026 ➔ 2027 • Live-Fotowand</span>
+                <h1>Partyfotos hochladen</h1>
+                <p class="sub">Schnappe ein Selfie oder wähle deine schönsten Partyfotos aus der Galerie – sie erscheinen sofort live auf unserer Fotowand &amp; in der Diashow!</p>
+            </div>
+
+            <div class="upload-zone">
+                <div style="font-size: 2.1rem;">📸✨</div>
+                <div style="font-size: 0.88rem; color: #e2e8f0; margin-top: 4px;">
+                    Direkt fotografieren oder 1–5 Fotos aus der Galerie auswählen:
+                </div>
+                <div class="camera-actions">
+                    <label class="camera-label-btn">
+                        <span style="font-size: 1.5rem;">📷</span>
+                        <span>Kamera öffnen</span>
+                        <input type="file" id="camera-file-input" accept="image/*" capture="environment" style="display: none;" onchange="handleFilesSelected(this)">
+                    </label>
+                    <label class="camera-label-btn alt">
+                        <span style="font-size: 1.5rem;">🖼️</span>
+                        <span>Aus Galerie wählen</span>
+                        <input type="file" id="gallery-file-input" accept="image/*" multiple style="display: none;" onchange="handleFilesSelected(this)">
+                    </label>
+                </div>
+                <div id="selected-count-hint" style="display: none; margin-top: 10px; font-size: 0.82rem; color: #6ee7b7; font-weight: 700;"></div>
+                <div id="preview-grid" class="preview-grid"></div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label" for="guest-name-input">Dein Name / eure Namen (optional)</label>
+                <input type="text" id="guest-name-input" class="text-input" placeholder="z.B. Sarah &amp; Jan" maxlength="40" oninput="saveGuestNameLocally(this.value)">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label" for="photo-caption-input">Kurzer Spruch oder Silvester-Gruss (optional)</label>
+                <input type="text" id="photo-caption-input" class="text-input" placeholder="z.B. Prost auf 2027! 🥂" maxlength="140">
+            </div>
+
+            <button type="button" id="upload-btn" class="btn-primary" onclick="uploadSelectedPhotos()" disabled>
+                ☁️ Auf die Live-Fotowand hochladen
+            </button>
+
+            <div id="status-banner" class="status-banner"></div>
+
+            <div id="recent-uploads" class="recent-uploads">
+                <div style="font-size: 0.84rem; font-weight: 700; color: #fde68a;">✅ Von dir hochgeladen (jetzt live auf der Fotowand!):</div>
+                <div id="recent-grid" class="recent-grid"></div>
+            </div>
+
+            <div id="cloud-footer" class="cloud-footer">🔌 Verbinde mit Silvester-Fotowand...</div>
+        </main>
+    </div>
+
+    <script>
+        const GUEST_NAME_KEY = 'silvester2027_party_guest_name_v1';
+        let CONFIG = JSON.parse(JSON.stringify(window.ESCAPE_DEFAULT_CONFIG || {}));
+        let supabaseClient = null;
+        let pendingPhotos = []; // Array<{ id, blob, dataUrl }>
+        let uploadedHistory = [];
+
+        function normalizeSupabaseUrl(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return '';
+            try {
+                const u = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : ('https://' + trimmed));
+                return u.origin;
+            } catch (e) {
+                return trimmed.replace(/\/+(rest|storage|auth)\/v1.*$/i, '').replace(/\/+$/, '');
+            }
+        }
+
+        function loadFreshConfigFromServer() {
+            if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+                return Promise.resolve(false);
+            }
+            return new Promise((resolve) => {
+                const s = document.createElement('script');
+                s.src = 'config.js?nocache=' + Date.now();
+                s.onload = () => resolve(true);
+                s.onerror = () => resolve(false);
+                document.head.appendChild(s);
+            });
+        }
+
+        async function initUploadPage() {
+            await loadFreshConfigFromServer();
+            CONFIG = JSON.parse(JSON.stringify(window.ESCAPE_DEFAULT_CONFIG || {}));
+
+            // Lokaler Fallback falls im selben Browser-Ordner getestet wird
+            if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) {
+                try {
+                    const localRaw = localStorage.getItem('silvester2027_escape_editor_config_v1');
+                    if (localRaw) {
+                        const parsed = JSON.parse(localRaw);
+                        if (parsed?.config?.supabaseUrl) CONFIG.supabaseUrl = parsed.config.supabaseUrl;
+                        if (parsed?.config?.supabaseAnonKey) CONFIG.supabaseAnonKey = parsed.config.supabaseAnonKey;
+                        if (parsed?.config?.supabaseBucket) CONFIG.supabaseBucket = parsed.config.supabaseBucket;
+                    }
+                } catch (e) {}
+            }
+
+            try {
+                const savedName = localStorage.getItem(GUEST_NAME_KEY);
+                if (savedName) document.getElementById('guest-name-input').value = savedName;
+            } catch (e) {}
+
+            const cleanUrl = normalizeSupabaseUrl(CONFIG.supabaseUrl);
+            const cleanKey = String(CONFIG.supabaseAnonKey || '').trim();
+            const footer = document.getElementById('cloud-footer');
+
+            if (window.supabase && cleanUrl && cleanKey) {
+                try {
+                    supabaseClient = window.supabase.createClient(cleanUrl, cleanKey, {
+                        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+                    });
+                    footer.innerHTML = '<span style="color:#6ee7b7;">☁️ Live mit der Silvester-Fotowand verbunden ✅</span>';
+                } catch (err) {
+                    footer.innerHTML = '<span style="color:#fda4af;">⚠️ Verbindung konnte nicht gestartet werden.</span>';
+                }
+            } else {
+                footer.innerHTML = '<span style="color:#fda4af;">⚠️ Foto-Cloud offline (Supabase-Daten fehlen in config.js).</span>';
+            }
+        }
+
+        function saveGuestNameLocally(val) {
+            try { localStorage.setItem(GUEST_NAME_KEY, String(val || '').trim()); } catch (e) {}
+        }
+
+        function compressImageFile(file, maxDim, quality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        canvas.toBlob((blob) => resolve({ blob, dataUrl }), 'image/jpeg', quality);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleFilesSelected(input) {
+            if (!input.files || input.files.length === 0) return;
+            const banner = document.getElementById('status-banner');
+            banner.style.display = 'none';
+
+            const files = Array.from(input.files).slice(0, 5 - pendingPhotos.length);
+            if (files.length === 0) {
+                showStatus(false, 'Maximal 5 Fotos pro Durchgang – lade diese zuerst hoch, danach kannst du beliebig viele weitere senden!');
+                input.value = '';
+                return;
+            }
+
+            const hint = document.getElementById('selected-count-hint');
+            hint.style.display = 'block';
+            hint.textContent = '⏳ Bereite Foto(s) für den Upload vor...';
+
+            for (const file of files) {
+                try {
+                    const { blob, dataUrl } = await compressImageFile(file, 1600, 0.82);
+                    if (blob) {
+                        pendingPhotos.push({
+                            id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                            blob,
+                            dataUrl
+                        });
+                    }
+                } catch (err) {
+                    showStatus(false, 'Ein Foto konnte leider nicht gelesen werden – bitte ein anderes wählen.');
+                }
+            }
+
+            input.value = '';
+            renderSelectedPreviews();
+        }
+
+        function removePendingPhoto(id) {
+            pendingPhotos = pendingPhotos.filter(p => p.id !== id);
+            renderSelectedPreviews();
+        }
+
+        function renderSelectedPreviews() {
+            const grid = document.getElementById('preview-grid');
+            const hint = document.getElementById('selected-count-hint');
+            const btn = document.getElementById('upload-btn');
+
+            grid.innerHTML = '';
+            if (pendingPhotos.length === 0) {
+                grid.style.display = 'none';
+                hint.style.display = 'none';
+                btn.disabled = true;
+                btn.textContent = '☁️ Auf die Live-Fotowand hochladen';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            hint.style.display = 'block';
+            hint.textContent = `✅ ${pendingPhotos.length} ${pendingPhotos.length === 1 ? 'Foto' : 'Fotos'} bereit zum Hochladen`;
+            btn.disabled = false;
+            btn.textContent = pendingPhotos.length === 1
+                ? '☁️ Foto auf die Live-Fotowand hochladen'
+                : `☁️ Alle ${pendingPhotos.length} Fotos auf die Fotowand hochladen`;
+
+            pendingPhotos.forEach(p => {
+                const tile = document.createElement('div');
+                tile.className = 'preview-tile';
+                tile.innerHTML = `
+                    <img src="${p.dataUrl}" alt="Vorschau">
+                    <button type="button" class="preview-remove" title="Entfernen" onclick="removePendingPhoto('${p.id}')">✕</button>
+                `;
+                grid.appendChild(tile);
+            });
+        }
+
+        function showStatus(isOk, msg) {
+            const banner = document.getElementById('status-banner');
+            banner.className = `status-banner ${isOk ? 'ok' : 'err'}`;
+            banner.textContent = msg;
+            banner.style.display = 'block';
+        }
+
+        async function uploadSelectedPhotos() {
+            if (pendingPhotos.length === 0) return;
+            if (!supabaseClient) {
+                showStatus(false, 'Keine Verbindung zur Foto-Cloud. Bitte Seite kurz neu laden!');
+                return;
+            }
+
+            const btn = document.getElementById('upload-btn');
+            const guestName = document.getElementById('guest-name-input').value.trim() || 'Silvester-Gast';
+            const captionInput = document.getElementById('photo-caption-input');
+            const caption = captionInput.value.trim() || '🥂 Silvesterparty 2026 ➔ 2027!';
+            const bucket = CONFIG.supabaseBucket || 'silvester-photos';
+
+            saveGuestNameLocally(guestName);
+            btn.disabled = true;
+
+            let successCount = 0;
+            let lastErr = '';
+            const total = pendingPhotos.length;
+            const remaining = [];
+
+            for (let i = 0; i < pendingPhotos.length; i++) {
+                const item = pendingPhotos[i];
+                btn.textContent = `⏳ Lade Foto ${i + 1} von ${total} hoch...`;
+                const rand = Math.random().toString(36).slice(2, 7);
+                const safePath = `PARTY-LIVE/party_${Date.now()}_${rand}.jpg`;
+
+                try {
+                    const { error: upErr } = await supabaseClient.storage
+                        .from(bucket)
+                        .upload(safePath, item.blob, { contentType: 'image/jpeg', upsert: false });
+
+                    if (upErr) {
+                        lastErr = upErr.message || 'Storage-Upload fehlgeschlagen';
+                        remaining.push(item);
+                        continue;
+                    }
+
+                    const { data: pubData } = supabaseClient.storage.from(bucket).getPublicUrl(safePath);
+                    const publicUrl = (pubData && pubData.publicUrl) ? pubData.publicUrl : '';
+
+                    const { error: dbErr } = await supabaseClient.from('silvester_uploads').insert([{
+                        session_code: 'PARTY-LIVE',
+                        team_name: `🥂 ${guestName}`,
+                        players: [guestName],
+                        task_id: 'party_free_upload',
+                        task_title: 'Party-Schnappschuss',
+                        caption: caption,
+                        file_path: safePath,
+                        public_url: publicUrl
+                    }]);
+
+                    if (dbErr) {
+                        lastErr = dbErr.message || 'Datenbank-Eintrag fehlgeschlagen';
+                        remaining.push(item);
+                        continue;
+                    }
+
+                    successCount++;
+                    uploadedHistory.unshift(publicUrl || item.dataUrl);
+                } catch (e) {
+                    lastErr = e.message || 'Netzwerkfehler';
+                    remaining.push(item);
+                }
+            }
+
+            pendingPhotos = remaining;
+            renderSelectedPreviews();
+
+            if (successCount > 0) {
+                captionInput.value = '';
+                renderRecentUploads();
+                confetti({ particleCount: 55, spread: 70, origin: { y: 0.72 } });
+                if (remaining.length === 0) {
+                    showStatus(true, `🎉 ${successCount === 1 ? 'Dein Foto ist' : `Alle ${successCount} Fotos sind`} jetzt live auf der Silvester-Fotowand & in der Diashow!\n\nDu kannst jederzeit direkt weitere Fotos hochladen.`);
+                } else {
+                    showStatus(false, `${successCount} Foto(s) hochgeladen, aber ${remaining.length} fehlgeschlagen (${lastErr}). Bitte nochmals tippen!`);
+                }
+            } else {
+                showStatus(false, `Upload hat leider nicht geklappt: ${lastErr}\nBitte kurz Internet prüfen und nochmals versuchen.`);
+            }
+        }
+
+        function renderRecentUploads() {
+            const wrap = document.getElementById('recent-uploads');
+            const grid = document.getElementById('recent-grid');
+            if (uploadedHistory.length === 0) {
+                wrap.style.display = 'none';
+                return;
+            }
+            wrap.style.display = 'block';
+            grid.innerHTML = '';
+            uploadedHistory.slice(0, 9).forEach(url => {
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = 'Hochgeladenes Partyfoto';
+                grid.appendChild(img);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', initUploadPage);
+    </script>
+</body>
+</html>
